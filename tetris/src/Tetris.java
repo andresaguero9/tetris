@@ -91,6 +91,13 @@ public class Tetris {
             }else if(inputU.equals("d")){
                 moverDerecha();
             }
+            if(y1<19 && y2<19 && y3<19 && y4<19){
+                mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
+                if(mapaJuego[y1+1][x1].equals("-") && mapaJuego[y2+1][x2].equals("-") && mapaJuego[y3+1][x3].equals("-") && mapaJuego[y4+1][x4].equals("-")){
+                    todaviaSePuedeMover = true; 
+                }  
+                mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+            }
             imprimirMapaJuego();
         }
     }
