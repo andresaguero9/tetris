@@ -1,0 +1,298 @@
+import java.util.Scanner;
+public class Tetris {
+    private Scanner input;
+    private String[][] mapaJuego;
+    private String pedazo1;
+    private String pedazo2;
+    private String pedazo3;
+    private String pedazo4;
+    private int x1; private int y1;
+    private int x2; private int y2;
+    private int x3; private int y3;
+    private int x4; private int y4;
+    private boolean vivo;
+    private int piezaElegida;
+    public Tetris(){
+        mapaJuego = new String[20][10];
+        llenarMapaJuego();
+        vivo=true;
+        while(vivo){
+            piezaElegida=(int)(Math.random()*7);
+            agregarPieza(piezaElegida);
+            imprimirMapaJuego();
+            moverPieza();
+        }
+    }
+    private void agregarPieza(int piezaElegida){
+        if(piezaElegida==0){
+            y1=0; x1=3; y2=0; x2=4; y3=0; x3=5; y4=1; x4=4;
+            pedazo1="T"; pedazo2="T"; pedazo3="T"; pedazo4="T";
+            mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+        }else if(piezaElegida==1){
+            y1=0; x1=4; y2=0; x2=5; y3=1; x3=4; y4=1; x4=5;
+            pedazo1="O"; pedazo2="O"; pedazo3="O"; pedazo4="O";
+            mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+        }else if(piezaElegida==2){
+            y1=0; x1=4; y2=1; x2=4; y3=2; x3=4; y4=3; x4=4;
+            pedazo1="I"; pedazo2="I"; pedazo3="I"; pedazo4="I";
+            mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+        }else if(piezaElegida==3){
+            y1=0; x1=5; y2=1; x2=5; y3=2; x3=5; y4=2; x4=4;
+            pedazo1="J"; pedazo2="J"; pedazo3="J"; pedazo4="J";
+            mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+        }else if(piezaElegida==4){
+            y1=0; x1=4; y2=1; x2=4; y3=2; x3=4; y4=2; x4=5;
+            pedazo1="L"; pedazo2="L"; pedazo3="L"; pedazo4="L";
+            mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+        }else if(piezaElegida==5){
+            y1=0; x1=4; y2=1; x2=4; y3=1; x3=5; y4=2; x4=5;
+            pedazo1="S"; pedazo2="S"; pedazo3="S"; pedazo4="S";
+            mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+        }else if(piezaElegida==6){
+            y1=0; x1=5; y2=1; x2=5; y3=1; x3=4; y4=2; x4=4;
+            pedazo1="Z"; pedazo2="Z"; pedazo3="Z"; pedazo4="Z";
+            mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+        }
+    }
+    private void imprimirMapaJuego(){
+        for(int i=0; i<20; i++){
+            for(int j=0; j<10; j++){
+                System.out.print(" "+mapaJuego[i][j]+" ");
+            }
+            System.out.println();
+        }
+        System.out.println("      ");
+    }
+    private void llenarMapaJuego(){
+        for(int i=0; i<20; i++){
+            for(int j=0; j<10; j++){
+                mapaJuego[i][j]="-";
+            }
+        }
+    }
+    private void moverPieza(){
+        String inputU = "O";
+        input = new Scanner(System.in);
+        boolean todaviaSePuedeMover = true;
+        while(todaviaSePuedeMover){
+            if(y1==19 || y2==19 || y3==19 || y4==19){//Revisa si llega abajo
+                todaviaSePuedeMover=false;
+            }else{
+                mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";//Limpia los espacios para no revisarse a si mismo
+                if(!(mapaJuego[y1+1][x1].equals("-") && mapaJuego[y2+1][x2].equals("-") && mapaJuego[y3+1][x3].equals("-") && mapaJuego[y4+1][x4].equals("-"))){//Revisa si hay una pieza abajo
+                    todaviaSePuedeMover=false;
+                }
+                mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;//Lo pone como estaba
+            }
+            
+            inputU=input.nextLine();
+            if(inputU.equals("a")){
+                moverIzquierda();
+            }else if(inputU.equals("s")){
+                moverAbajo();
+            }else if(inputU.equals("d")){
+                moverDerecha();
+            }else if(inputU.equals("e")){
+                rotar();
+            }
+
+            if(y1<19 && y2<19 && y3<19 && y4<19){
+                mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
+                if(mapaJuego[y1+1][x1].equals("-") && mapaJuego[y2+1][x2].equals("-") && mapaJuego[y3+1][x3].equals("-") && mapaJuego[y4+1][x4].equals("-")){
+                    todaviaSePuedeMover = true; 
+                }  
+                mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+            }
+            imprimirMapaJuego();
+        }
+    }
+    private void moverAbajo(){
+        if(y1<19 && y2<19 && y3<19 && y4<19){
+            mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
+            if(mapaJuego[y1+1][x1].equals("-") && mapaJuego[y2+1][x2].equals("-") && mapaJuego[y3+1][x3].equals("-") && mapaJuego[y4+1][x4].equals("-")){
+                y1+=1; y2+=1; y3+=1; y4+=1; 
+                mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+            }else{
+                mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+            }
+        }
+    }
+    private void moverDerecha(){
+        if(x1<9 && x2<9 && x3<9 && x4<9){
+            mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
+            if(mapaJuego[y1][x1+1].equals("-") && mapaJuego[y2][x2+1].equals("-") && mapaJuego[y3][x3+1].equals("-") && mapaJuego[y4][x4+1].equals("-")){
+                x1+=1; x2+=1; x3+=1; x4+=1; 
+                mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+            }else{
+                mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+            }
+        }
+    }
+    private void moverIzquierda(){
+        if(x1>0 && x2>0 && x3>0 && x4>0){
+            mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
+            if(mapaJuego[y1][x1-1].equals("-") && mapaJuego[y2][x2-1].equals("-") && mapaJuego[y3][x3-1].equals("-") && mapaJuego[y4][x4-1].equals("-")){
+                x1-=1; x2-=1; x3-=1; x4-=1; 
+                mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+            }else{
+                mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+            }
+        }
+    }
+    private void moverArriba(){
+        if(y1>0 && y2>0 && y3>0 && y4>0){
+            mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
+            if(mapaJuego[y1-1][x1].equals("-") && mapaJuego[y2-1][x2].equals("-") && mapaJuego[y3-1][x3].equals("-") && mapaJuego[y4-1][x4].equals("-")){
+                y1+=1; y2+=1; y3+=1; y4+=1; 
+                mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+            }else{
+                mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+            }
+        }
+    }
+    private void rotar(){
+        if(piezaElegida!=2){
+            if(y2>0 && y2<19 && x2>0 && x2<9){
+                if(sePuedeRotar(x1,y1)&&sePuedeRotar(x3,y3)&&sePuedeRotar(x4,y4)){
+                    rotarOrillas();
+                    rotarEsquinas();
+                }
+            }
+        }//else{
+            //logica de la I
+        //}
+    }
+    private void rotarOrillas(){
+        mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
+        if(x1==x2 && y1==y2-1){//esta arriba del centro
+            y1+=1; x1+=1;
+        }else if(x1==x2+1 && y1==y2){//esta a la derecha del centro
+            y1+=1; x1-=1;
+        }else if(x1==x2 && y1==y2+1){//esta abajo del centro
+            y1-=1; x1-=1;
+        }else if(x1==x2-1 && y1==y2){//esta a la izquierda del centro
+            y1-=1; x1+=1;
+        }
+        if(x3==x2 && y3==y2-1){//esta arriba del centro
+            y3+=1; x3+=1;
+        }else if(x3==x2+1 && y3==y2){//esta a la derecha del centro
+            y3+=1; x3-=1;
+        }else if(x3==x2 && y3==y2+1){//esta abajo del centro
+            y3-=1; x3-=1;
+        }else if(x3==x2-1 && y3==y2){//esta a la izquierda del centro
+            y3-=1; x3+=1;
+        }
+        if(x4==x2 && y4==y2-1){//esta arriba del centro
+            y4+=1; x4+=1;
+        }else if(x4==x2+1 && y4==y2){//esta a la derecha del centro
+            y4+=1; x4-=1;
+        }else if(x4==x2 && y4==y2+1){//esta abajo del centro
+            y4-=1; x4-=1;
+        }else if(x4==x2-1 && y4==y2){//esta a la izquierda del centro
+            y4-=1; x4+=1;
+        }
+        mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+    }
+    private void rotarEsquinas(){
+        mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
+        if(x1==x2-1 && y1==y2-1){//esta arriba y a la izquierda del centro
+            x1+=2;
+        }else if(x1==x2+1 && y1==y2-1){//esta arriba y a la derecha del centro
+            y1+=2;
+        }else if(x1==x2+1 && y1==y2+1){//esta abajo y a la derecha del centro
+            x1-=2;
+        }else if(x1==x2-1 && y1==y2+1){//esta abajo y a la izquierda del centro
+            y1-=2;
+        }
+        if(x3==x2-1 && y3==y2-1){//esta arriba y a la izquierda del centro
+            x3+=2;
+        }else if(x3==x2+1 && y3==y2-1){//esta arriba y a la derecha del centro
+            y3+=2;
+        }else if(x3==x2+1 && y3==y2+1){//esta abajo y a la derecha del centro
+            x3-=2;
+        }else if(x3==x2-1 && y3==y2+1){//esta abajo y a la izquierda del centro
+            y3-=2;
+        }
+        if(x4==x2-1 && y4==y2-1){//esta arriba y a la izquierda del centro
+            x4+=2;
+        }else if(x4==x2+1 && y4==y2-1){//esta arriba y a la derecha del centro
+            y4+=2;
+        }else if(x4==x2+1 && y4==y2+1){//esta abajo y a la derecha del centro
+            x4-=2;
+        }else if(x4==x2-1 && y4==y2+1){//esta abajo y a la izquierda del centro
+            y4-=2;
+        }
+        mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+    }
+    private boolean sePuedeRotar(int x, int y){
+        mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
+        if(x==x2 && y==y2-1){//esta arriba del centro
+            if(mapaJuego[y+1][x+1].equals("-")){
+                mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+                return true;
+            }else{
+                mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+                return false;
+            }
+        }else if(x==x2+1 && y==y2){//esta a la derecha del centro
+            if(mapaJuego[y+1][x-1].equals("-")){
+                mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+                return true;
+            }else{
+                mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+                return false;
+            }
+        }else if(x==x2 && y==y2+1){//esta abajo del centro
+            if(mapaJuego[y-1][x-1].equals("-")){
+                mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+                return true;
+            }else{
+                mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+                return false;
+            }
+        }else if(x==x2-1 && y==y2){//esta a la izquierda del centro
+            if(mapaJuego[y-1][x+1].equals("-")){
+                mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+                return true;
+            }else{
+                mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+                return false;
+            }
+        }else if(x==x2-1 && y==y2-1){//esta arriba y a la izquierda del centro
+            if(mapaJuego[y][x+2].equals("-")){
+                mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+                return true;
+            }else{
+                mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+                return false;
+            }
+        }else if(x==x2+1 && y==y2-1){//esta arriba y a la derecha del centro
+            if(mapaJuego[y+2][x].equals("-")){
+                mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+                return true;
+            }else{
+                mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+                return false;
+            }
+        }else if(x==x2+1 && y==y2+1){//esta abajo y a la derecha del centro
+            if(mapaJuego[y][x-2].equals("-")){
+                mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+                return true;
+            }else{
+                mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+                return false;
+            }
+        }else if(x==x2-1 && y==y2+1){//esta abajo y a la izquierda del centro
+            if(mapaJuego[y-2][x].equals("-")){
+                mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+                return true;
+            }else{
+                mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+                return false;
+            }
+        }else{//aqui se pueden agregar las cuatro polibles posiciones para la cuarta pieza de la I (la que esta mas lejos de lo normal)
+            mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+            return false;
+        }
+    }
+}
