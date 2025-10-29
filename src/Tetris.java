@@ -18,6 +18,7 @@ public class Tetris {
         vivo=true;
         while(vivo){
             piezaElegida=(int)(Math.random()*7);
+            piezaElegida=2;
             agregarPieza(piezaElegida);
             imprimirMapaJuego();
             moverPieza();
@@ -86,25 +87,27 @@ public class Tetris {
             }
             
             inputU=input.nextLine();
-            if(inputU.equals("a")){
+            if(inputU.toLowerCase().equals("a")){
                 moverIzquierda();
-            }else if(inputU.equals("s")){
+            }else if(inputU.toLowerCase().equals("s")){
                 moverAbajo();
-            }else if(inputU.equals("d")){
+            }else if(inputU.toLowerCase().equals("d")){
                 moverDerecha();
-            }else if(inputU.equals("e")){
-                rotar();
+            }else if(inputU.toLowerCase().equals("e")){
+                rotarDerecha();
+            }else if(inputU.toLowerCase().equals("q")){
+                //rotarIzquierda();
             }
-
+            
             if(y1<19 && y2<19 && y3<19 && y4<19){
                 mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
                 if(mapaJuego[y1+1][x1].equals("-") && mapaJuego[y2+1][x2].equals("-") && mapaJuego[y3+1][x3].equals("-") && mapaJuego[y4+1][x4].equals("-")){
                     todaviaSePuedeMover = true; 
                 }  
                 mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
-            }
+            } 
             imprimirMapaJuego();
-        }
+        } 
     }
     private void moverAbajo(){
         if(y1<19 && y2<19 && y3<19 && y4<19){
@@ -150,7 +153,7 @@ public class Tetris {
             }
         }
     }
-    private void rotar(){
+    private void rotarDerecha(){
         if(piezaElegida!=2){
             if(y2>0 && y2<19 && x2>0 && x2<9){
                 if(sePuedeRotar(x1,y1)&&sePuedeRotar(x3,y3)&&sePuedeRotar(x4,y4)){
@@ -158,9 +161,32 @@ public class Tetris {
                     rotarEsquinas();
                 }
             }
-        }//else{
-            //logica de la I
-        //}
+        //rotar la pieza I    
+        } else{
+            
+            if(y2>0 && y2<18 && x2>1 && x2<8){ 
+                mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-"; 
+                //si está vertical
+                if(x1==x2 && x2==x3 && x3==x4){
+                    if(mapaJuego[y2][x2-2].equals("-") && mapaJuego[y2][x2-1].equals("-") && mapaJuego[y2][x2+1].equals("-")){
+                        y1+=1; x1-=2;
+                        x2-=1; y3-=1;
+                        y4-=2; x4+=1;
+                    }
+                }
+                //si está horizontal
+                else if(y1==y2 && y2==y3 && y3==y4){
+                    if(mapaJuego[y2-2][x2].equals("-") && mapaJuego[y2-1][x2].equals("-") && 
+                       mapaJuego[y2+1][x2].equals("-")){
+                        y1-=1; x1+=2;
+                        x2+=1; y3+=1;
+                        y4+=2; x4-=1;
+                    }
+                }
+                
+                mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+            }
+        }
     }
     private void rotarOrillas(){
         mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
