@@ -1,3 +1,7 @@
+/**
+ * Clase de manejo del juego
+ * @author Andres, Bryan, Valeria
+ * @version 2.0 */
 import java.util.Scanner;
 public class Tetris {
     private Scanner input;
@@ -12,6 +16,7 @@ public class Tetris {
     private int x4; private int y4;
     private boolean vivo;
     private int piezaElegida;
+
     public Tetris(){
         mapaJuego = new String[20][10];
         llenarMapaJuego();
@@ -22,8 +27,26 @@ public class Tetris {
             agregarPieza(piezaElegida);
             imprimirMapaJuego();
             moverPieza();
+            // vivo nunca deja de ser true aun
         }
     }
+    /**
+     * Funcion para generar  una pieza aleatoria en el tablero desde 7 tipos de piezas distintas de 4 pedazos cada uno.
+     * @param piezaElegida  valor random que se recibe del constructor 
+     * @param y1 posicion en columan 1 del pedazo.
+     * @param y2 posicion en columan 2 del pedazo.
+     * @param y3 posicion en columan 3 del pedazo.
+     * @param y4 posicion en columan 4 del pedazo.
+     * @param x1 posicion en fila 1 del pedazo.
+     * @param x2 posicion en fila 2 del pedazo.
+     * @param x3 posicion en fila 3 del pedazo.
+     * @param x4 posicion en fila 4 del pedazo.
+     * @param pedazo1
+     * @param pedazo2
+     * @param pedazo3
+     * @param pedazo4
+     * @param mapaJuego matriz que cumple el rol del tablero en la terminal 
+     */
     private void agregarPieza(int piezaElegida){
         if(piezaElegida==0){
             y1=0; x1=3; y2=0; x2=4; y3=0; x3=5; y4=1; x4=4;
@@ -55,6 +78,12 @@ public class Tetris {
             mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
         }
     }
+    
+    
+    /**
+     *  Actualiza el tablero en la terminal
+     * 
+     */
     private void imprimirMapaJuego(){
         for(int i=0; i<20; i++){
             for(int j=0; j<10; j++){
@@ -64,6 +93,12 @@ public class Tetris {
         }
         System.out.println("      ");
     }
+     
+   
+   
+   /**
+    *  Limpia completamente el tablero de piezas
+    */
     private void llenarMapaJuego(){
         for(int i=0; i<20; i++){
             for(int j=0; j<10; j++){
@@ -71,6 +106,16 @@ public class Tetris {
             }
         }
     }
+    
+    
+    
+    
+    /**
+     * Permite mover de distintas formas la pieza conforme cae en el tablero con WASD y ENTER hasta llegar a una restriccion
+     * @param inputU input de teclas 
+     * @param todaviaSePuedeMover  booleano que limita hasta donde esta permitido seguir moviendose
+     */
+    
     private void moverPieza(){
         String inputU = "O";
         input = new Scanner(System.in);
@@ -93,7 +138,7 @@ public class Tetris {
                 moverAbajo();
             }else if(inputU.toLowerCase().equals("d")){
                 moverDerecha();
-            }else if(inputU.toLowerCase().equals("e")){
+            }else if(inputU.toLowerCase().equals("e")){  
                 rotarDerecha();
             }else if(inputU.toLowerCase().equals("q")){
                 //rotarIzquierda();
@@ -109,6 +154,13 @@ public class Tetris {
             imprimirMapaJuego();
         } 
     }
+    
+    
+    
+    /**
+     * permite desplazarse hacia abajo con la pieza a menos que algun espacio abajo no este libre
+     * 
+     */
     private void moverAbajo(){
         if(y1<19 && y2<19 && y3<19 && y4<19){
             mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
@@ -120,6 +172,14 @@ public class Tetris {
             }
         }
     }
+    
+    
+    
+    
+    /**
+     * permite desplazarse hacia la derecha con la pieza a menos que algun espacio de los 4 no este disponible
+     * 
+     */
     private void moverDerecha(){
         if(x1<9 && x2<9 && x3<9 && x4<9){
             mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
@@ -131,6 +191,14 @@ public class Tetris {
             }
         }
     }
+
+
+
+
+      /**
+     * permite desplazarse hacia la izquierda  con la pieza a menos que algun espacio de los no este libre
+     * 
+     */
     private void moverIzquierda(){
         if(x1>0 && x2>0 && x3>0 && x4>0){
             mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
@@ -142,6 +210,10 @@ public class Tetris {
             }
         }
     }
+    
+    
+    
+    // tetris en teoria no permite mover hacia arriba. De todas formas como esta sumandole a la y no va hacia abajo?
     private void moverArriba(){
         if(y1>0 && y2>0 && y3>0 && y4>0){
             mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
@@ -153,6 +225,10 @@ public class Tetris {
             }
         }
     }
+    
+    
+    
+    
     private void rotarDerecha(){
         if(piezaElegida!=2){
             if(y2>0 && y2<19 && x2>0 && x2<9){
@@ -316,9 +392,14 @@ public class Tetris {
                 mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
                 return false;
             }
-        }else{//aqui se pueden agregar las cuatro polibles posiciones para la cuarta pieza de la I (la que esta mas lejos de lo normal)
-            mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
-            return false;
+        }else{
+            //aqui se pueden agregar las cuatro polibles posiciones para la cuarta pieza de la I (la que esta mas lejos de lo normal)
+                if (mapaJuego[y-2][x+1].equals("-"){
+                
+                }else{
+                    mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+                    return false;
+        }
         }
     }
 }
