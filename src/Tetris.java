@@ -23,7 +23,7 @@ public class Tetris {
         vivo=true;
         while(vivo){
             piezaElegida=(int)(Math.random()*7);
-            piezaElegida=2;
+            //piezaElegida=2;
             agregarPieza(piezaElegida);
             imprimirMapaJuego();
             moverPieza();
@@ -238,31 +238,29 @@ public class Tetris {
                 }
             }
         //rotar la pieza I    
-        } else{
-            
-            if(y2>0 && y2<18 && x2>1 && x2<9){ 
-                mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-"; 
-                //si está vertical
-                if(x1==x2 && x2==x3 && x3==x4){
-                    if(mapaJuego[y2][x2-2].equals("-") && mapaJuego[y2][x2-1].equals("-") && mapaJuego[y2][x2+1].equals("-")){
-                        y1+=1; x1-=2;
-                        x2-=1; y3-=1;
-                        y4-=2; x4+=1;
-                    }
+        }else{
+        //si está vertical
+        if(x1==x2 && x2==x3 && x3==x4){
+            mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
+            if(y2>0 && y2<18 && x2>0 && x2<8 && mapaJuego[y2][x2-1].equals("-") && mapaJuego[y2][x2+1].equals("-") && mapaJuego[y2][x2+2].equals("-")){
+                y1+=1; x1-=1;
+                y3-=1; x3+=1;
+                y4-=2; x4+=2;
                 }
-                //si está horizontal
-                else if(y1==y2 && y2==y3 && y3==y4){
-                    if(mapaJuego[y2-2][x2].equals("-") && mapaJuego[y2-1][x2].equals("-") && 
-                       mapaJuego[y2+1][x2].equals("-")){
-                        y1-=1; x1+=2;
-                        x2+=1; y3+=1;
-                        y4+=2; x4-=1;
-                    }
-                }
-                
-                mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
             }
+            //si está horizontal
+            else if(y1==y2 && y2==y3 && y3==y4){
+                 mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
+                if(y2>0 && y2<18 && x2>0 && x2<8 && mapaJuego[y2-1][x2].equals("-") && mapaJuego[y2+1][x2].equals("-") && mapaJuego[y2+2][x2].equals("-")){
+                    y1-=1; x1+=1;
+                    y3+=1; x3-=1;
+                    y4+=2; x4-=2;
+                }
+            }
+                
+        mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
         }
+        
     }
     private void rotarOrillas(){
         mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
@@ -393,13 +391,9 @@ public class Tetris {
                 return false;
             }
         }else{
-            //aqui se pueden agregar las cuatro polibles posiciones para la cuarta pieza de la I (la que esta mas lejos de lo normal)
-                if (mapaJuego[y-2][x+1].equals("-"){
-                
-                }else{
-                    mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
-                    return false;
+            mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
+            return false;
         }
-        }
+        
     }
 }
