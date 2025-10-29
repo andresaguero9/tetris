@@ -164,7 +164,7 @@ public class Tetris {
         //rotar la pieza I    
         } else{
             
-            if(y2>0 && y2<18 && x2>1 && x2<8){ 
+            if(y2>0 && y2<18 && x2>1 && x2<9){ 
                 mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-"; 
                 //si está vertical
                 if(x1==x2 && x2==x3 && x3==x4){
