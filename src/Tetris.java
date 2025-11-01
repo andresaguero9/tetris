@@ -17,19 +17,33 @@ public class Tetris {
     private boolean vivo;
     private int piezaElegida;
 
+
+
+
     public Tetris(){
         mapaJuego = new String[20][10];
         llenarMapaJuego();
         vivo=true;
-        while(vivo){
+        while(vivo){ // no existe posibilidad de false aun 
             piezaElegida=(int)(Math.random()*3);
             piezaElegida=2;
             agregarPieza(piezaElegida);
             imprimirMapaJuego();
             moverPieza();
-            // vivo nunca deja de ser true aun
+
         }
     }
+
+    public void Limpieza (){
+
+
+        moverPieza();
+    }
+
+
+
+
+
     /**
      * Funcion para generar  una pieza aleatoria en el tablero desde 7 tipos de piezas distintas de 4 pedazos cada uno.
      * @param piezaElegida  valor random que se recibe del constructor 
@@ -58,7 +72,7 @@ public class Tetris {
             mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
         }else if(piezaElegida==2){
             y1=0; x1=4; y2=1; x2=4; y3=2; x3=4; y4=3; x4=4;
-            pedazo1="I"; pedazo2="I"; pedazo3="I"; pedazo4="I";
+            pedazo1=Extras.Azul+"I"+Extras.Reset; pedazo2="I"; pedazo3="I"; pedazo4="I";
             mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
         }else if(piezaElegida==3){
             y1=0; x1=5; y2=1; x2=5; y3=2; x3=5; y4=2; x4=4;
