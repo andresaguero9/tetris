@@ -22,8 +22,8 @@ public class Tetris {
         llenarMapaJuego();
         vivo=true;
         while(vivo){
-            piezaElegida=(int)(Math.random()*7);
-            //piezaElegida=2;
+            piezaElegida=(int)(Math.random()*3);
+            piezaElegida=2;
             agregarPieza(piezaElegida);
             imprimirMapaJuego();
             moverPieza();
@@ -239,19 +239,23 @@ public class Tetris {
             }
         //rotar la pieza I    
         }else{
-        //si está vertical
-        if(x1==x2 && x2==x3 && x3==x4){
-            mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
-            if(y2>0 && y2<18 && x2>0 && x2<8 && mapaJuego[y2][x2-1].equals("-") && mapaJuego[y2][x2+1].equals("-") && mapaJuego[y2][x2+2].equals("-")){
-                y1+=1; x1-=1;
-                y3-=1; x3+=1;
-                y4-=2; x4+=2;
-                }
-            }
-            //si está horizontal
-            else if(y1==y2 && y2==y3 && y3==y4){
-                 mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
-                if(y2>0 && y2<18 && x2>0 && x2<8 && mapaJuego[y2-1][x2].equals("-") && mapaJuego[y2+1][x2].equals("-") && mapaJuego[y2+2][x2].equals("-")){
+            if (sePuedeRotarI(x1, y1, x4, y4)){
+
+                mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
+
+                if(x4==x2 && y4==y2+2){ //vertical hacia abajo
+                    y1+=1; x1+=1;
+                    y3-=1; x3-=1;
+                    y4-=2; x4-=2;
+                }else if(x4==x2-2 && y4==y2){ //horizontal hacia la izquierda
+                    y1+=1; x1-=1;
+                    y3-=1; x3+=1;
+                    y4-=2; x4+=2;
+                }else if(x4==x2 && y4==y2-2){ //vertical hacia arriba
+                    y1-=1; x1-=1;
+                    y3+=1; x3+=1;
+                    y4+=2; x4+=2;
+                }else if(x4==x2+2 && y4==y2){ //horizontal hacia la derecha
                     y1-=1; x1+=1;
                     y3+=1; x3-=1;
                     y4+=2; x4-=2;
@@ -378,7 +382,7 @@ public class Tetris {
             if(mapaJuego[y][x-2].equals("-")){
                 mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
                 return true;
-            }else{
+        }else{
                 mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
                 return false;
             }
@@ -394,6 +398,44 @@ public class Tetris {
             mapaJuego[y1][x1]=pedazo1; mapaJuego[y2][x2]=pedazo2; mapaJuego[y3][x3]=pedazo3; mapaJuego[y4][x4]=pedazo4;
             return false;
         }
-        
     }
+    public boolean sePuedeRotarI(int x1, int y1, int x4, int y4){
+        mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
+        //Vertical hacia abajo
+        if(x4==x2 && y4==y2+2 && 
+        //limites
+         x2 > 1 && x2 < 9 && 
+         //obstruccion
+         mapaJuego[y1+1][x1+1].equals("-") && mapaJuego[y3-1][x3-1].equals("-") && mapaJuego[y4-2][x4-2].equals("-")){ return true; } 
+
+        //Horizontal hacia la izquierda
+        else if(x4==x2-2 && y4==y2 && 
+        //limites
+        y2 > 1 && y2 < 19 &&
+        //obstruccion
+        mapaJuego[y1+1][x1-1].equals("-") && mapaJuego[y3-1][x3+1].equals("-") && mapaJuego[y4-2][x4+2].equals("-")){ return true; } 
+           
+        //Vertical hacia arriba
+        else if(x4==x2 && y4==y2-2 &&
+        //limites
+        x2 < 8 && x2 > 0 && 
+        //obstruccion
+        mapaJuego[y1-1][x1-1].equals("-") && mapaJuego[y3+1][x3+1].equals("-")
+            && mapaJuego[y4+2][x4+2].equals("-")){ return true; } 
+           
+        //Horizontal hacia la derecha
+        else if(x4==x2+2 && y4==y2 && 
+        //limites
+        y2 < 18 && y2 > 0 
+        //obstruccion
+        && mapaJuego[y1-1][x1+1].equals("-") && mapaJuego[y3+1][x3-1].equals("-")
+            && mapaJuego[y4+2][x4-2].equals("-")){ return true; } 
+        else {
+            return false;
+        }
+
+       
+    }
+
 }
+
