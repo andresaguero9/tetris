@@ -52,36 +52,30 @@ public class Tetris {
      * @param x2 posicion en fila 2 del pedazo.
      * @param x3 posicion en fila 3 del pedazo.
      * @param x4 posicion en fila 4 del pedazo.
-     * @param pedazo1
-     * @param pedazo2
-     * @param pedazo3
-     * @param pedazo4
      * @param mapaJuego matriz que cumple el rol del tablero en la terminal 
      */
     private void agregarPieza(int piezaElegida){
         for(int i=0; i<4; i++){
-            int colorPieza=(int)(Math.random()*6);
+            int colorPieza=(int)(Math.random()*5);
             switch (colorPieza){
                 case 0:
-                    pedazos[i]=Extras.Amarillo+"Y"+Extras.Reset;
+                    pedazos[i]=Extras.Amarillo+"■"+Extras.Reset;
                     break;
                 case 1:
-                    pedazos[i]=Extras.Azul+"B"+Extras.Reset;
+                    pedazos[i]=Extras.Azul+"■"+Extras.Reset;
                     break;
                 case 2:
-                    pedazos[i]=Extras.Cyan+"C"+Extras.Reset;
+                    pedazos[i]=Extras.Morado+"■"+Extras.Reset;
                     break;
                 case 3:
-                    pedazos[i]=Extras.Morado+"P"+Extras.Reset;
+                    pedazos[i]=Extras.Rojo+"■"+Extras.Reset;
                     break;
                 case 4:
-                    pedazos[i]=Extras.Rojo +"R"+Extras.Reset;
-                    break;
-                case 5:
-                    pedazos[i]=Extras.Verde+"G"+Extras.Reset;
+                    pedazos[i]=Extras.Verde+"■"+Extras.Reset;
                     break;
             }
         }
+
         if(piezaElegida==0){
             y1=0; x1=3; y2=0; x2=4; y3=0; x3=5; y4=1; x4=4;
             mapaJuego[y1][x1]=pedazos[0]; mapaJuego[y2][x2]=pedazos[1]; mapaJuego[y3][x3]=pedazos[2]; mapaJuego[y4][x4]=pedazos[3];
@@ -117,9 +111,7 @@ public class Tetris {
                 System.out.print(" "+mapaJuego[i][j]+" ");
             }
             System.out.println();
-    
         }
-        System.out.println();
     }
    
    
