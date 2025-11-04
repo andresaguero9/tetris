@@ -14,6 +14,7 @@ public static final String Morado = "\u001B[35m";
     public static final String FondoAmarillo = "\u001B[43m";
     public static final String FondoAzul = "\u001B[44m";
     public static final String FondoMorado = "\u001B[45m";
+    public static final String FondoBlanco = "\u001B[47m";
 
 }
     

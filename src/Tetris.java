@@ -160,7 +160,10 @@ public class Tetris {
             }else if(inputU.toLowerCase().equals("e")){  
                 rotarDerecha();
             }else if(inputU.toLowerCase().equals("q")){
-                //rotarIzquierda();
+                rotarIzquierda();
+            }
+            else if(inputU.toLowerCase().equals("w")){
+                moverArriba();
             }
             
             if(y1<19 && y2<19 && y3<19 && y4<19){
@@ -237,7 +240,7 @@ public class Tetris {
         if(y1>0 && y2>0 && y3>0 && y4>0){
             mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
             if(mapaJuego[y1-1][x1].equals("-") && mapaJuego[y2-1][x2].equals("-") && mapaJuego[y3-1][x3].equals("-") && mapaJuego[y4-1][x4].equals("-")){
-                y1+=1; y2+=1; y3+=1; y4+=1; 
+                y1-=1; y2-=1; y3-=1; y4-=1; 
                 mapaJuego[y1][x1]=pedazos[0]; mapaJuego[y2][x2]=pedazos[1]; mapaJuego[y3][x3]=pedazos[2]; mapaJuego[y4][x4]=pedazos[3];
             }else{
                 mapaJuego[y1][x1]=pedazos[0]; mapaJuego[y2][x2]=pedazos[1]; mapaJuego[y3][x3]=pedazos[2]; mapaJuego[y4][x4]=pedazos[3];
@@ -245,20 +248,17 @@ public class Tetris {
         }
     }
     
-    
-    
-    
     private void rotarDerecha(){
         if(piezaElegida!=2){
             if(y2>0 && y2<19 && x2>0 && x2<9){
-                if(sePuedeRotar(x1,y1)&&sePuedeRotar(x3,y3)&&sePuedeRotar(x4,y4)){
-                    rotarOrillas();
-                    rotarEsquinas();
+                if(sePuedeRotarR(x1,y1)&&sePuedeRotarR(x3,y3)&&sePuedeRotarR(x4,y4)){
+                    rotarOrillasR();
+                    rotarEsquinasR();
                 }
             }
         //rotar la pieza I    
         }else{
-            if (sePuedeRotarI(x1, y1, x4, y4)){
+            if (sePuedeRotarIR(x1, y1, x4, y4)){
 
                 mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
 
@@ -285,7 +285,46 @@ public class Tetris {
         }
         
     }
-    private void rotarOrillas(){
+
+    private void rotarIzquierda(){
+        if(piezaElegida!=2){
+            if(y2>0 && y2<19 && x2>0 && x2<9){
+                if(sePuedeRotarL(x1,y1)&&sePuedeRotarL(x3,y3)&&sePuedeRotarL(x4,y4)){
+                    rotarOrillasL();
+                    rotarEsquinasL();
+                }
+            }
+        //rotar la pieza I    
+        }else{
+            if (sePuedeRotarIL(x1, y1, x4, y4)){
+
+                mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
+
+                if(x4==x2 && y4==y2+2){ //vertical hacia abajo
+                    y1+=1; x1-=1;
+                    y3-=1; x3+=1;
+                    y4-=2; x4+=2;
+                }else if(x4==x2-2 && y4==y2){ //horizontal hacia la izquierda
+                    y1-=1; x1-=1;
+                    y3+=1; x3+=1;
+                    y4+=2; x4+=2;
+                }else if(x4==x2 && y4==y2-2){ //vertical hacia arriba
+                    y1-=1; x1+=1;
+                    y3+=1; x3-=1;
+                    y4+=2; x4-=2;
+                }else if(x4==x2+2 && y4==y2){ //horizontal hacia la derecha
+                    y1+=1; x1+=1;
+                    y3-=1; x3-=1;
+                    y4-=2; x4-=2;
+                }
+            }
+
+        mapaJuego[y1][x1]=pedazos[0]; mapaJuego[y2][x2]=pedazos[1]; mapaJuego[y3][x3]=pedazos[2]; mapaJuego[y4][x4]=pedazos[3];
+        }
+        
+    }
+
+    private void rotarOrillasR(){
         mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
         if(x1==x2 && y1==y2-1){//esta arriba del centro
             y1+=1; x1+=1;
@@ -316,7 +355,40 @@ public class Tetris {
         }
         mapaJuego[y1][x1]=pedazos[0]; mapaJuego[y2][x2]=pedazos[1]; mapaJuego[y3][x3]=pedazos[2]; mapaJuego[y4][x4]=pedazos[3];
     }
-    private void rotarEsquinas(){
+
+    private void rotarOrillasL(){
+        mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
+        if(x1==x2 && y1==y2-1){//esta arriba del centro
+            y1+=1; x1-=1;
+        }else if(x1==x2+1 && y1==y2){//esta a la derecha del centro
+            y1-=1; x1-=1;
+        }else if(x1==x2 && y1==y2+1){//esta abajo del centro
+            y1-=1; x1+=1;
+        }else if(x1==x2-1 && y1==y2){//esta a la izquierda del centro
+            y1+=1; x1+=1;
+        }
+        if(x3==x2 && y3==y2-1){//esta arriba del centro
+            y3+=1; x3-=1;
+        }else if(x3==x2+1 && y3==y2){//esta a la derecha del centro
+            y3-=1; x3-=1;
+        }else if(x3==x2 && y3==y2+1){//esta abajo del centro
+            y3-=1; x3+=1;
+        }else if(x3==x2-1 && y3==y2){//esta a la izquierda del centro
+            y3+=1; x3+=1;
+        }
+        if(x4==x2 && y4==y2-1){//esta arriba del centro
+            y4+=1; x4-=1;
+        }else if(x4==x2+1 && y4==y2){//esta a la derecha del centro
+            y4-=1; x4-=1;
+        }else if(x4==x2 && y4==y2+1){//esta abajo del centro
+            y4-=1; x4+=1;
+        }else if(x4==x2-1 && y4==y2){//esta a la izquierda del centro
+            y4+=1; x4+=1;
+        }
+        mapaJuego[y1][x1]=pedazos[0]; mapaJuego[y2][x2]=pedazos[1]; mapaJuego[y3][x3]=pedazos[2]; mapaJuego[y4][x4]=pedazos[3];
+    }
+
+    private void rotarEsquinasR(){
         mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
         if(x1==x2-1 && y1==y2-1){//esta arriba y a la izquierda del centro
             x1+=2;
@@ -347,7 +419,38 @@ public class Tetris {
         }
         mapaJuego[y1][x1]=pedazos[0]; mapaJuego[y2][x2]=pedazos[1]; mapaJuego[y3][x3]=pedazos[2]; mapaJuego[y4][x4]=pedazos[3];
     }
-    private boolean sePuedeRotar(int x, int y){
+    private void rotarEsquinasL(){
+        mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
+        if(x1==x2-1 && y1==y2-1){//esta arriba y a la izquierda del centro
+            y1+=2;
+        }else if(x1==x2+1 && y1==y2-1){//esta arriba y a la derecha del centro
+            x1-=2;
+        }else if(x1==x2+1 && y1==y2+1){//esta abajo y a la derecha del centro
+            y1-=2;
+        }else if(x1==x2-1 && y1==y2+1){//esta abajo y a la izquierda del centro
+            x1+=2;
+        }
+        if(x3==x2-1 && y3==y2-1){//esta arriba y a la izquierda del centro
+            y3+=2;
+        }else if(x3==x2+1 && y3==y2-1){//esta arriba y a la derecha del centro
+            x3-=2;
+        }else if(x3==x2+1 && y3==y2+1){//esta abajo y a la derecha del centro
+            y3-=2;
+        }else if(x3==x2-1 && y3==y2+1){//esta abajo y a la izquierda del centro
+            x3+=2;
+        }
+        if(x4==x2-1 && y4==y2-1){//esta arriba y a la izquierda del centro
+            y4+=2;
+        }else if(x4==x2+1 && y4==y2-1){//esta arriba y a la derecha del centro
+            x4-=2;
+        }else if(x4==x2+1 && y4==y2+1){//esta abajo y a la derecha del centro
+            y4-=2;
+        }else if(x4==x2-1 && y4==y2+1){//esta abajo y a la izquierda del centro
+            x4+=2;
+        }
+        mapaJuego[y1][x1]=pedazos[0]; mapaJuego[y2][x2]=pedazos[1]; mapaJuego[y3][x3]=pedazos[2]; mapaJuego[y4][x4]=pedazos[3];
+    }
+    private boolean sePuedeRotarR(int x, int y){
         mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
         if(x==x2 && y==y2-1){//esta arriba del centro
             if(mapaJuego[y+1][x+1].equals("-")){
@@ -418,21 +521,95 @@ public class Tetris {
             return false;
         }
     }
-    public boolean sePuedeRotarI(int x1, int y1, int x4, int y4){
+    private boolean sePuedeRotarL(int x, int y){
+        mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
+        if(x==x2 && y==y2-1){//esta arriba del centro
+            if(mapaJuego[y+1][x-1].equals("-")){
+                mapaJuego[y1][x1]=pedazos[0]; mapaJuego[y2][x2]=pedazos[1]; mapaJuego[y3][x3]=pedazos[2]; mapaJuego[y4][x4]=pedazos[3];
+                return true;
+            }else{
+                mapaJuego[y1][x1]=pedazos[0]; mapaJuego[y2][x2]=pedazos[1]; mapaJuego[y3][x3]=pedazos[2]; mapaJuego[y4][x4]=pedazos[3];
+                return false;
+            }
+        }else if(x==x2+1 && y==y2){//esta a la derecha del centro
+            if(mapaJuego[y-1][x-1].equals("-")){
+                mapaJuego[y1][x1]=pedazos[0]; mapaJuego[y2][x2]=pedazos[1]; mapaJuego[y3][x3]=pedazos[2]; mapaJuego[y4][x4]=pedazos[3];
+                return true;
+            }else{
+                mapaJuego[y1][x1]=pedazos[0]; mapaJuego[y2][x2]=pedazos[1]; mapaJuego[y3][x3]=pedazos[2]; mapaJuego[y4][x4]=pedazos[3];
+                return false;
+            }
+        }else if(x==x2 && y==y2+1){//esta abajo del centro
+            if(mapaJuego[y-1][x+1].equals("-")){
+                mapaJuego[y1][x1]=pedazos[0]; mapaJuego[y2][x2]=pedazos[1]; mapaJuego[y3][x3]=pedazos[2]; mapaJuego[y4][x4]=pedazos[3];
+                return true;
+            }else{
+                mapaJuego[y1][x1]=pedazos[0]; mapaJuego[y2][x2]=pedazos[1]; mapaJuego[y3][x3]=pedazos[2]; mapaJuego[y4][x4]=pedazos[3];
+                return false;
+            }
+        }else if(x==x2-1 && y==y2){//esta a la izquierda del centro
+            if(mapaJuego[y+1][x+1].equals("-")){
+                mapaJuego[y1][x1]=pedazos[0]; mapaJuego[y2][x2]=pedazos[1]; mapaJuego[y3][x3]=pedazos[2]; mapaJuego[y4][x4]=pedazos[3];
+                return true;
+            }else{
+                mapaJuego[y1][x1]=pedazos[0]; mapaJuego[y2][x2]=pedazos[1]; mapaJuego[y3][x3]=pedazos[2]; mapaJuego[y4][x4]=pedazos[3];
+                return false;
+            }
+        }else if(x==x2-1 && y==y2-1){//esta arriba y a la izquierda del centro
+            if(mapaJuego[y+2][x].equals("-")){
+                mapaJuego[y1][x1]=pedazos[0]; mapaJuego[y2][x2]=pedazos[1]; mapaJuego[y3][x3]=pedazos[2]; mapaJuego[y4][x4]=pedazos[3];
+                return true;
+            }else{
+                mapaJuego[y1][x1]=pedazos[0]; mapaJuego[y2][x2]=pedazos[1]; mapaJuego[y3][x3]=pedazos[2]; mapaJuego[y4][x4]=pedazos[3];
+                return false;
+            }
+        }else if(x==x2+1 && y==y2-1){//esta arriba y a la derecha del centro
+            if(mapaJuego[y][x-2].equals("-")){
+                mapaJuego[y1][x1]=pedazos[0]; mapaJuego[y2][x2]=pedazos[1]; mapaJuego[y3][x3]=pedazos[2]; mapaJuego[y4][x4]=pedazos[3];
+                return true;
+            }else{
+                mapaJuego[y1][x1]=pedazos[0]; mapaJuego[y2][x2]=pedazos[1]; mapaJuego[y3][x3]=pedazos[2]; mapaJuego[y4][x4]=pedazos[3];
+                return false;
+            }
+        }else if(x==x2+1 && y==y2+1){//esta abajo y a la derecha del centro
+            if(mapaJuego[y-2][x].equals("-")){
+                mapaJuego[y1][x1]=pedazos[0]; mapaJuego[y2][x2]=pedazos[1]; mapaJuego[y3][x3]=pedazos[2]; mapaJuego[y4][x4]=pedazos[3];
+                return true;
+            }else{
+                mapaJuego[y1][x1]=pedazos[0]; mapaJuego[y2][x2]=pedazos[1]; mapaJuego[y3][x3]=pedazos[2]; mapaJuego[y4][x4]=pedazos[3];
+                return false;
+            }
+        }else if(x==x2-1 && y==y2+1){//esta abajo y a la izquierda del centro
+            if(mapaJuego[y][x+2].equals("-")){
+                mapaJuego[y1][x1]=pedazos[0]; mapaJuego[y2][x2]=pedazos[1]; mapaJuego[y3][x3]=pedazos[2]; mapaJuego[y4][x4]=pedazos[3];
+                return true;
+            }else{
+                mapaJuego[y1][x1]=pedazos[0]; mapaJuego[y2][x2]=pedazos[1]; mapaJuego[y3][x3]=pedazos[2]; mapaJuego[y4][x4]=pedazos[3];
+                return false;
+            }
+        }else{
+            mapaJuego[y1][x1]=pedazos[0]; mapaJuego[y2][x2]=pedazos[1]; mapaJuego[y3][x3]=pedazos[2]; mapaJuego[y4][x4]=pedazos[3];
+            return false;
+        }
+    }
+
+    public boolean sePuedeRotarIR(int x1, int y1, int x4, int y4){
         mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
         //Vertical hacia abajo
         if(x4==x2 && y4==y2+2 && 
         //limites
          x2 > 1 && x2 < 9 && 
          //obstruccion
-         mapaJuego[y1+1][x1+1].equals("-") && mapaJuego[y3-1][x3-1].equals("-") && mapaJuego[y4-2][x4-2].equals("-")){ return true; } 
+         mapaJuego[y1+1][x1+1].equals("-") && mapaJuego[y3-1][x3-1].equals("-") &&
+         mapaJuego[y4-2][x4-2].equals("-")){ return true; } 
 
         //Horizontal hacia la izquierda
         else if(x4==x2-2 && y4==y2 && 
         //limites
         y2 > 1 && y2 < 19 &&
         //obstruccion
-        mapaJuego[y1+1][x1-1].equals("-") && mapaJuego[y3-1][x3+1].equals("-") && mapaJuego[y4-2][x4+2].equals("-")){ return true; } 
+        mapaJuego[y1+1][x1-1].equals("-") && mapaJuego[y3-1][x3+1].equals("-") && 
+        mapaJuego[y4-2][x4+2].equals("-")){ return true; } 
            
         //Vertical hacia arriba
         else if(x4==x2 && y4==y2-2 &&
@@ -440,20 +617,58 @@ public class Tetris {
         x2 < 8 && x2 > 0 && 
         //obstruccion
         mapaJuego[y1-1][x1-1].equals("-") && mapaJuego[y3+1][x3+1].equals("-")
-            && mapaJuego[y4+2][x4+2].equals("-")){ return true; } 
-           
+        && mapaJuego[y4+2][x4+2].equals("-")){ return true; } 
         //Horizontal hacia la derecha
         else if(x4==x2+2 && y4==y2 && 
         //limites
         y2 < 18 && y2 > 0 
         //obstruccion
         && mapaJuego[y1-1][x1+1].equals("-") && mapaJuego[y3+1][x3-1].equals("-")
-            && mapaJuego[y4+2][x4-2].equals("-")){ return true; } 
+        && mapaJuego[y4+2][x4-2].equals("-")){ return true; } 
         else {
             return false;
         }
 
        
+    }
+
+    public boolean sePuedeRotarIL(int x1, int y1, int x4, int y4){
+        mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
+        //Vertical hacia abajo
+        if(x4==x2 && y4==y2+2 && 
+        //limites
+         x2 > 0 && x2 < 8 && 
+         //obstruccion
+         mapaJuego[y1+1][x1-1].equals("-") && mapaJuego[y3-1][x3+1].equals("-") && 
+         mapaJuego[y4-2][x4+2].equals("-")){ return true; } 
+
+        //Horizontal hacia la izquierda
+        else if(x4==x2-2 && y4==y2 && 
+        //limites
+        y2 > 0 && y2 < 18 &&
+        //obstruccion
+        mapaJuego[y1-1][x1-1].equals("-") && mapaJuego[y3+1][x3+1].equals("-") && 
+        mapaJuego[y4+2][x4+2].equals("-")){ return true; } 
+           
+        //Vertical hacia arriba
+        else if(x4==x2 && y4==y2-2 &&
+        //limites
+        x2 < 9 && x2 > 1 && 
+        //obstruccion
+        mapaJuego[y1-1][x1+1].equals("-") && mapaJuego[y3+1][x3-1].equals("-") && 
+        mapaJuego[y4+2][x4-2].equals("-")){ return true; } 
+           
+        //Horizontal hacia la derecha
+        else if(x4==x2+2 && y4==y2 && 
+        //limites
+        y2 < 19 && y2 > 1 && 
+        //obstruccion
+        mapaJuego[y1+1][x1+1].equals("-") && mapaJuego[y3-1][x3-1].equals("-") && 
+        mapaJuego[y4-2][x4-2].equals("-")){ return true; } 
+        else {
+            return false;
+        }
+        
     }
 
 }
