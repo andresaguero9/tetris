@@ -98,7 +98,7 @@ public class ComboColores {
 
     }
    ////INCOMPLETO
-    public void rehacerArvol(){
+    public void rehacerArbol(){
     }
 
 
