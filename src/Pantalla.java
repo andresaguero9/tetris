@@ -1,5 +1,9 @@
 public class Pantalla {
+    int puntaje;
+
+
     public Pantalla(){
+        int puntaje = 0;
     }
     
 
@@ -16,6 +20,12 @@ public class Pantalla {
             }
             System.out.println();
         }
+        System.out.println("PUNTAJE: " + puntaje);
+    }
+
+
+    public void actualizarPuntaje( int newPoints){
+        puntaje += newPoints;
     }
    
 

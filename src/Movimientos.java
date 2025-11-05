@@ -2,7 +2,6 @@ import java.util.Scanner;
 
 public class Movimientos {
     private Scanner input;
-    Pantalla screen = new Pantalla();
     int y1;
     int y2;
     int y3;
@@ -14,11 +13,13 @@ public class Movimientos {
     String[][] mapaJuego;
     int piezaElegida;
     String[] pedazos;
+    Pantalla screen;
 
 
-    public Movimientos( Pieza piz,String[][]mapa){
+    public Movimientos( Pieza piz,String[][]mapa, Pantalla pantalla){
 
         mapaJuego= mapa;
+        screen = pantalla;
         y1 = piz.getY1();
         y2 = piz.getY2();
         y3 = piz.getY3();
@@ -30,7 +31,7 @@ public class Movimientos {
         piezaElegida = piz.getPiezaElegida();
         pedazos = piz.getPedazos();
         moverPieza();
-    }
+    }  
 
 
 

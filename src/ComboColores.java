@@ -148,7 +148,7 @@ public class ComboColores {
 
 
 
-   public int getCombo(String nombre){
+   public int calcularPuntos(String nombre){
     int puntos = 100; //puntos base 
     Color color = buscarColor(raiz, nombre);
     puntos *= color.combo;
