@@ -13,17 +13,17 @@ public class Movimientos {
     String[][] mapaJuego;
     int piezaElegida;
     String[] pedazos;
-    Pantalla screen;
+    PantalladeJuego screen;
 
 
-    public Movimientos( Pieza piz,String[][]mapa, Pantalla pantalla){
+    public Movimientos( Pieza piz,String[][] mapa, PantalladeJuego pantalla){
 
         mapaJuego= mapa;
         screen = pantalla;
         y1 = piz.getY1();
         y2 = piz.getY2();
         y3 = piz.getY3();
-        y4 = piz.getY3();
+        y4 = piz.getY4();
         x1 = piz.getX1();
         x2 = piz.getX2();
         x3 = piz.getX3();
@@ -60,17 +60,23 @@ public class Movimientos {
             inputU=input.nextLine();
             if(inputU.toLowerCase().equals("a")){
                 moverIzquierda();
+                moverAbajo();//
             }else if(inputU.toLowerCase().equals("s")){
                 moverAbajo();
             }else if(inputU.toLowerCase().equals("d")){
                 moverDerecha();
+                moverAbajo();//
             }else if(inputU.toLowerCase().equals("e")){  
                 rotarDerecha();
+                 moverAbajo();//
             }else if(inputU.toLowerCase().equals("q")){
                 rotarIzquierda();
+                moverAbajo();//
             }
             else if(inputU.toLowerCase().equals("w")){
                 moverArriba();
+            }else{
+                moverAbajo();
             }
             
             if(y1<19 && y2<19 && y3<19 && y4<19){

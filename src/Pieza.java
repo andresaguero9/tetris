@@ -17,7 +17,7 @@ public class Pieza {
             mapaJuego = mapa;
             pedazos = new String[4];
             piezaElegida= (int) (Math.random()*3);
-            piezaElegida=6; //para pruebas
+            //piezaElegida=2; //para pruebas
             agregarPieza(piezaElegida);
     }
 
@@ -58,22 +58,22 @@ public class Pieza {
             }
         }
 
-        if(piezaElegida==0){
+        if(piezaElegida==0){//T
             y1=0; x1=3; y2=0; x2=4; y3=0; x3=5; y4=1; x4=4;
             mapaJuego[y1][x1]=pedazos[0]; mapaJuego[y2][x2]=pedazos[1]; mapaJuego[y3][x3]=pedazos[2]; mapaJuego[y4][x4]=pedazos[3];
-        }else if(piezaElegida==1){
+        }else if(piezaElegida==1){//Cuadrado
             y1=0; x1=4; y2=0; x2=5; y3=1; x3=4; y4=1; x4=5;
             mapaJuego[y1][x1]=pedazos[0]; mapaJuego[y2][x2]=pedazos[1]; mapaJuego[y3][x3]=pedazos[2]; mapaJuego[y4][x4]=pedazos[3];
-        }else if(piezaElegida==2){
+        }else if(piezaElegida==2){ //I
             y1=0; x1=4; y2=1; x2=4; y3=2; x3=4; y4=3; x4=4;
             mapaJuego[y1][x1]=pedazos[0]; mapaJuego[y2][x2]=pedazos[1]; mapaJuego[y3][x3]=pedazos[2]; mapaJuego[y4][x4]=pedazos[3];
-        }else if(piezaElegida==3){
+        }else if(piezaElegida==3){// L invertida
             y1=0; x1=5; y2=1; x2=5; y3=2; x3=5; y4=2; x4=4;
             mapaJuego[y1][x1]=pedazos[0]; mapaJuego[y2][x2]=pedazos[1]; mapaJuego[y3][x3]=pedazos[2]; mapaJuego[y4][x4]=pedazos[3];
-        }else if(piezaElegida==4){
+        }else if(piezaElegida==4){//L
             y1=0; x1=4; y2=1; x2=4; y3=2; x3=4; y4=2; x4=5;
             mapaJuego[y1][x1]=pedazos[0]; mapaJuego[y2][x2]=pedazos[1]; mapaJuego[y3][x3]=pedazos[2]; mapaJuego[y4][x4]=pedazos[3];
-        }else if(piezaElegida==5){
+        }else if(piezaElegida==5){//Saprissa
             y1=0; x1=4; y2=1; x2=4; y3=1; x3=5; y4=2; x4=5;
             mapaJuego[y1][x1]=pedazos[0]; mapaJuego[y2][x2]=pedazos[1]; mapaJuego[y3][x3]=pedazos[2]; mapaJuego[y4][x4]=pedazos[3];
         }else if(piezaElegida==6){

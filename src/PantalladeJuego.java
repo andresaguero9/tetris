@@ -1,8 +1,8 @@
-public class Pantalla {
+public class PantalladeJuego {
     int puntaje;
 
 
-    public Pantalla(){
+    public PantalladeJuego(){
         int puntaje = 0;
     }
     
@@ -24,7 +24,7 @@ public class Pantalla {
     }
 
 
-    public void actualizarPuntaje( int newPoints){
+    public void setPuntaje( int newPoints){
         puntaje += newPoints;
     }
    

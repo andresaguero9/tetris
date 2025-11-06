@@ -59,18 +59,6 @@ public class ComboColores {
 
 
 
-/**
- * agrega uso al combo de un color especifio y manda al arbol a reorganizarse
- * @param sumado color al que se le sumara el uso
- * @param nombre color usado durante el combo
- * @raiz nodo central del arbol de Colores 
- */
-    public void agregarCombo(String nombre){
-        Color sumado = buscarColor(raiz, nombre);
-        sumado.combo ++;
-        ordenarLista();
-    }
-
 /**  Funcion que paso a paso reacomoda el arbol. Primero crea un Arraylist para sumarle todos los nodos, lo convierte en una lista normal mas sencilla de bubble sortear y manda a rehacer el arbol
  * @param listaOrdenacion Array al que se le van a sumar todos los nodos 
  * @param lista lista normal donde se agregaran los elementos del Array
@@ -128,8 +116,6 @@ public class ComboColores {
         
     }
 
-
-
     /**
      * Crea Arraylist de los nodos del arbol Colores. Pre Order
      * @param listaOrdenacion lista donde se copiaran los elementos
@@ -146,13 +132,19 @@ public class ComboColores {
     //FIN FUNCIONES PARA ARBOL
    // CALCULO PARA PUNTAJE
 
-
-
-   public int calcularPuntos(String nombre){
-    int puntos = 100; //puntos base 
-    Color color = buscarColor(raiz, nombre);
-    puntos *= color.combo;
-    return puntos;
+    
+    
+/**
+ * //cada vez que se rompe un cuadrito de suma a ese color 
+ * @param sumado color al que se le sumara el uso
+ * @param nombre color usado durante el combo
+ * @raiz nodo central del arbol de Colores 
+ */
+    public void cambiarFrecuencia(String nombre){
+        Color sumado = buscarColor(raiz, nombre);
+        sumado.combo ++;
+        ordenarLista();
+    }
 
 }
 
@@ -164,5 +156,13 @@ public class ComboColores {
 
 
 
-   
-}
+
+
+
+
+
+
+
+
+
+
