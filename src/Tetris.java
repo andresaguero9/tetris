@@ -124,6 +124,7 @@ ComboColores combos = new ComboColores();
 /**
  * especificamente borra las lineas completas de las posiciones marcadas en una lista recibida
  * ex: [1,2] borra todos los espacios de las filas 1 y 2 de la matriz
+ * @param lineas lista de posiciones x de lineas que se van a borrar
  */
     public void limpiarLineas(int[] lineas){ 
         for ( int x : lineas ){
@@ -136,13 +137,14 @@ ComboColores combos = new ComboColores();
 
      /**
       * Va elemento por elemento en una fila llena agregando el uso del color al arbol
+      @param color color de ese elemento de linea en especifico
       */
-    public void chequeoColorLinea(int y, int x){
+    public void agregarUsoColoresLinea(int y, int x){
             String color = colorPedazo (y, x);
             combos.cambiarFrecuencia(color);
             
        if ( mapaJuego [y+1][x] != null && mapaJuego [y+1][x] != "-"){
-             chequeoColorLinea(y+1, x);
+             agregarUsoColoresLinea(y+1, x);
         }
      }
 
@@ -166,12 +168,36 @@ ComboColores combos = new ComboColores();
         return color;
     }
 
-
-    public hallarColorDominante(){
-        int rojo = 0;
-        for (int i = 0; i < 10; i++){
-            
+    /**
+     * cuenta cantidad de cada color en una linea y dice cual es el mayor;
+     * @param listaColores guarda la info numerica de cada uso de color
+     * @param listaColoresNombres guarda los nombres de cada color y tiene relacion == posicion con listaColores
+     * @return string con color dominante de esa linea
+     */
+    public String hallarColorDominante(int y, int x){
+        int rojo = 0; int azul = 0; int amarillo = 0; int morado = 0; int verde = 0;
+        int [] listaColores =  { amarillo, azul,  morado, rojo, verde};
+        String[] listaColoresNombres = {"Amarillo", "Azul","Morado", "Rojo", "Verde"};
+        int dominante = -1;
+        for (int i = 0; i < 10; i++){ 
+            String color = colorPedazo(y,i);
+            if ( color == "Amarillo"){
+                amarillo++;
+            }else if (color == "Azul"){
+                azul++;
+            }else if ( color == "Morado"){
+                morado++;
+            }else if (color == "Rojo"){
+                rojo++;
+            }else if (color == "Verde"){
+                verde++;
         }
+        for (int j = 0; j < 5; j++){
+            if (listaColores[j] >= dominante ){
+                dominante = j;
+            }
+        }
+       return listaColoresNombres[dominante];
     }
 
 
@@ -191,8 +217,9 @@ ComboColores combos = new ComboColores();
     //resumen:
     //chequeoLineaRomper == true si linea esta llena
     //limpiarLineas == limpia todas las linea en una lista  de x recibida 
-    //chequeoColorLinea == va elemento por elemento en una linea sumando uso a cada color
+    //agregarUsoColoresLinea == va elemento por elemento en una linea sumando uso a cada color
     //colorPedazo == devuleve String color de linea
+    //hallarColorDominante == da ese dato de una linea en especifico
 
 
 
