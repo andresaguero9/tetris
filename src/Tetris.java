@@ -7,6 +7,7 @@ public class Tetris {
     private Scanner input;
     private String[][] mapaJuego;
     private boolean vivo;
+    
 
 PantalladeJuego screen = new PantalladeJuego();
 ComboColores combos = new ComboColores();
@@ -77,7 +78,7 @@ ComboColores combos = new ComboColores();
 
 
 
-    //screen.actualizarPuntaje();
+   
 
 
     //FALTA PROBAR
@@ -106,30 +107,72 @@ ComboColores combos = new ComboColores();
      * @return booleano que te dice si esta full llena la linea
      * @error no funciona bien si no comienza en la izquierda maxima
      */
-    public boolean chequeoLinea(int y, int x){
+    public boolean chequeoLineaRomper(int y, int x){
         if ( mapaJuego[y+1][x] == null){
             return true;
            
         }else if ( mapaJuego [y+1][x] != null && mapaJuego [y+1][x] != "-"){
-            return chequeoLinea(y+1, x);
+            return chequeoLineaRomper(y+1, x);
         }
         return false;
      }
     
+
+
+
   
 /**
  * especificamente borra las lineas completas de las posiciones marcadas en una lista recibida
  * ex: [1,2] borra todos los espacios de las filas 1 y 2 de la matriz
  */
-    public void limpiezaLineas(int[] lineas){ 
+    public void limpiarLineas(int[] lineas){ 
         for ( int x : lineas ){
             for (int i = 0; i < mapaJuego[x].length; i++){
                 mapaJuego[x][i] = "-";
             }
         }
     }
-    // falta hacer version que devuelva color dominante en vez de booleano
-     
+
+
+     /**
+      * Va elemento por elemento en una fila llena agregando el uso del color al arbol
+      */
+    public void chequeoColorLinea(int y, int x){
+            String color = colorPedazo (y, x);
+            combos.cambiarFrecuencia(color);
+            
+       if ( mapaJuego [y+1][x] != null && mapaJuego [y+1][x] != "-"){
+             chequeoColorLinea(y+1, x);
+        }
+     }
+
+     /**
+      * chequea color del pedazo y lo devuleve
+      * @return color del pedazo en formato String
+      */
+    public String colorPedazo(int y, int x){
+          String color = "";
+        if (mapaJuego[y][x].contains(Extras.Amarillo)){
+            color = "Amarillo";
+        }else if  (mapaJuego[y][x].contains(Extras.Azul)){
+            color = "Azul";
+        }else if  (mapaJuego[y][x].contains(Extras.Morado)){
+            color = "Morado";
+        }else if  (mapaJuego[y][x].contains(Extras.Rojo)){
+            color = "Rojo";
+        }else if  (mapaJuego[y][x].contains(Extras.Verde)){
+            color = "Verde";
+        }
+        return color;
+    }
+
+
+    public hallarColorDominante(){
+        int rojo = 0;
+        for (int i = 0; i < 10; i++){
+            
+        }
+    }
 
 
 
@@ -137,14 +180,19 @@ ComboColores combos = new ComboColores();
 
 
 
-    //Funcion para verificar si hay 4 colores seguidos
-    //if (mapaJuego[y][x].contains(Extras.Amarillo){
-        //combo.calcularPuntos( "Amarillo" );
-    //} )
-     //pieza vecina es igual al color que revise hasta que sea 4 veces solo forma vertical
+
+    //Chequeo vertical 4 colores
+    int[] lineasporBorrar = new int[4];
+    public void chequeo4Colores(String colorAnterior, int y, int x, int contador, int[] lineasporBorrar){
+    }
 
 
 
+    //resumen:
+    //chequeoLineaRomper == true si linea esta llena
+    //limpiarLineas == limpia todas las linea en una lista  de x recibida 
+    //chequeoColorLinea == va elemento por elemento en una linea sumando uso a cada color
+    //colorPedazo == devuleve String color de linea
 
 
 
@@ -153,9 +201,9 @@ ComboColores combos = new ComboColores();
     //combo = 1
     //rompe linea
     //agregar frecuencia a cada color
-    //suma las frecuancias de los colores existemtes en esa fila 
+    //suma las frecuancias de los colores existemtes en esa fila   
     //chequea color dominante de cada linea abajo hacia arriba
-    //get puntaje  (suma x combo)
+    //get puntaje  (suma x combo)  //screen.actualizarPuntaje();
 
 
     //posterior
