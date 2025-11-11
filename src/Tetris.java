@@ -84,7 +84,7 @@ ComboColores combos = new ComboColores();
     //FALTA PROBAR
     /**
      * chequea si las piezas han tocado el limite superior
-     * @return booleano de si toco techo de matriz
+     * @return booleano de si toco techo de matrizF
      */
 
     public boolean looseGame(){ /// que no pare al generar nueva pieza 
@@ -122,17 +122,16 @@ ComboColores combos = new ComboColores();
 
   
 /**
- * especificamente borra las lineas completas de las posiciones marcadas en una lista recibida
+ * especificamente borra una linea completa
  * ex: [1,2] borra todos los espacios de las filas 1 y 2 de la matriz
- * @param lineas lista de posiciones x de lineas que se van a borrar
- */
-    public void limpiarLineas(int[] lineas){ 
-        for ( int x : lineas ){
-            for (int i = 0; i < mapaJuego[x].length; i++){
-                mapaJuego[x][i] = "-";
+ *
+ */ 
+    public void limpiarLinea(int y){ 
+            for (int i = 0; i <10; i++){
+                mapaJuego[y][i] = "-";
             }
-        }
     }
+    
 
 
      /**
@@ -191,6 +190,7 @@ ComboColores combos = new ComboColores();
                 rojo++;
             }else if (color == "Verde"){
                 verde++;
+            }
         }
         for (int j = 0; j < 5; j++){
             if (listaColores[j] >= dominante ){
@@ -198,19 +198,17 @@ ComboColores combos = new ComboColores();
             }
         }
        return listaColoresNombres[dominante];
+        
     }
 
 
 
 
 
+    //funcion para bajar lineas superirores restantes despues de borrar 
 
 
-
-    //Chequeo vertical 4 colores
-    int[] lineasporBorrar = new int[4];
-    public void chequeo4Colores(String colorAnterior, int y, int x, int contador, int[] lineasporBorrar){
-    }
+  
 
 
 
@@ -231,8 +229,6 @@ ComboColores combos = new ComboColores();
     //suma las frecuancias de los colores existemtes en esa fila   
     //chequea color dominante de cada linea abajo hacia arriba
     //get puntaje  (suma x combo)  //screen.actualizarPuntaje();
-
-
     //posterior
      //rompe linea
     //agregar frecuencia a cada color
@@ -244,6 +240,48 @@ ComboColores combos = new ComboColores();
     // suma x combo
     
     // suma total de todas las sumas y lo mete al puntaje 
+
+         public void Puntos(int[] lineas, int x){
+            int puntajeTotal = 0;
+            int combo = 1;
+            String racha = hallarColorDominante(lineas[0],x); //lista debe estar ordenada de abajo para arriba
+            String coloractual;
+            for (int y : lineas){
+                int puntos = 0;
+                agregarUsoColoresLinea(y, x); //agrega al arbol los usos de linea entera
+                for (int j = 0; j < 10; j++){ // suma los puntajes por cada color en la linea
+                    String colorpedazo = colorPedazo(y,x);
+                    int puntosColor = combos.getValorColor(colorpedazo);
+                    puntos += puntosColor;
+                }
+                coloractual = hallarColorDominante(y,x);
+                if (racha == coloractual){
+                    combo++;
+                }else{
+                    racha = coloractual;
+                    combo = 1;
+                }
+                puntajeTotal += puntos;
+            }
+                screen.setPuntaje(puntajeTotal*combo);
+                
+
+
+
+
+                //limpiarLinea(y);//linea en epecifico
+                //screen.setPuntaje(puntos);
+            }
+
+
+
+        
+
+
+
+
+
+
 
 }
 

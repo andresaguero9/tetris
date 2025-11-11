@@ -146,6 +146,15 @@ public class ComboColores {
         ordenarLista();
     }
 
+
+    public int  getValorColor(String nombre){
+        Color color = buscarColor(raiz, nombre);
+        return color.combo;
+
+    }
+
+
+
 }
 
 
