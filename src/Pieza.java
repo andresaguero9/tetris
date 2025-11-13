@@ -1,9 +1,10 @@
+/**
+ * Coloca una pieza random sobre la matriz y genera sus coordenadas correspondientes
+ * @author Andres, Valeria, Bryan
+ * @version 2.0
+ */
 import java.util.Scanner;
-
 public class Pieza {
-
-
-
     String[] pedazos;
     private int x1; private int y1;
     private int x2; private int y2;
@@ -11,8 +12,6 @@ public class Pieza {
     private int x4; private int y4;
     private int piezaElegida;
     String[][] mapaJuego;
-
-
     public Pieza(String[][] mapa){
             mapaJuego = mapa;
             pedazos = new String[4];
@@ -20,8 +19,6 @@ public class Pieza {
             //piezaElegida=2; //para pruebas
             agregarPieza(piezaElegida);
     }
-
-
 
     /**
      * Funcion para generar  una pieza aleatoria en el tablero desde 7 tipos de piezas distintas de 4 pedazos cada uno.
@@ -57,7 +54,6 @@ public class Pieza {
                     break;
             }
         }
-
         if(piezaElegida==0){//T
             y1=0; x1=3; y2=0; x2=4; y3=0; x3=5; y4=1; x4=4;
             mapaJuego[y1][x1]=pedazos[0]; mapaJuego[y2][x2]=pedazos[1]; mapaJuego[y3][x3]=pedazos[2]; mapaJuego[y4][x4]=pedazos[3];
@@ -83,47 +79,46 @@ public class Pieza {
     }
     
     public String[][]  getPiezainMapa(){
-            return mapaJuego;
-        }
+        return mapaJuego;
+    }
+
     public int  getPiezaElegida(){
-            return piezaElegida;
-        }
+        return piezaElegida;
+    }
 
     public String[] getPedazos(){
         return pedazos;
     }
 
-
     public int getX1(){
         return x1;
     }
-     public int getX2(){
+    
+    public int getX2(){
         return x2;
     }
-     public int getX3(){
+    
+    public int getX3(){
         return x3;
     }
-     public int getX4(){
+
+    public int getX4(){
         return x4;
     }
 
-     public int getY1(){
+    public int getY1(){
         return y1;
     }
-       public int getY2(){
+    
+    public int getY2(){
         return y2;
     }
-       public int getY3(){
+    
+    public int getY3(){
         return y3;
     }
-       public int getY4(){
+    
+    public int getY4(){
         return y4;
     }
-
-
-
-
-
-    
-
 }
