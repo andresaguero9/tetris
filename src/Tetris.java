@@ -2,18 +2,16 @@
  * Clase de manejo del juego
  * @author Andres, Bryan, Valeria
  * @version 2.0 */
-import java.util.Scanner;
 public class Tetris {
-    private Scanner input;
     private String[][] mapaJuego;
     private boolean vivo;
-    
-
-PantalladeJuego screen = new PantalladeJuego();
-ComboColores combos = new ComboColores();
+    PantalladeJuego screen;
+    ComboColores combos;
  
 
     public Tetris(){
+        screen = new PantalladeJuego();
+        combos = new ComboColores();
         mapaJuego = new String[20][10];
         llenarMapaJuego();
         vivo=true;
@@ -126,6 +124,7 @@ ComboColores combos = new ComboColores();
                 int[] lineas = new int[1];
                 lineas[0] = i;
                 Puntos(lineas);
+                combos.ordenarLista();
             }
         }
     }
@@ -159,7 +158,7 @@ ComboColores combos = new ComboColores();
         for ( int i = 0; i < 10 ; i++){
             String color = colorPedazo (y, i);
             combos.cambiarFrecuencia(color);
-    }
+    }  
 
      }
 
@@ -217,45 +216,6 @@ ComboColores combos = new ComboColores();
         
     }
 
-
-
-
-
-    //funcion para bajar lineas superirores restantes despues de borrar 
-
-
-  
-
-
-
-    //resumen:
-    //chequeoLineaRomper == true si linea esta llena
-    //limpiarLineas == limpia todas las linea en una lista  de x recibida 
-    //agregarUsoColoresLinea == va elemento por elemento en una linea sumando uso a cada color
-    //colorPedazo == devuleve String color de linea
-    //hallarColorDominante == da ese dato de una linea en especifico
-
-
-
-    //public int calcularPuntos(String nombre){
-    //inicio
-    //combo = 1
-    //rompe linea
-    //agregar frecuencia a cada color
-    //suma las frecuancias de los colores existemtes en esa fila   
-    //chequea color dominante de cada linea abajo hacia arriba
-    //get puntaje  (suma x combo)  //screen.actualizarPuntaje();
-    //posterior
-     //rompe linea
-    //agregar frecuencia a cada color
-    //suma las frecuancias de los colores existemtes en esa fila 
-    //chequea color dominante de cada linea abajo hacia arriba
-    //calcula dano:
-    // si color dominante es igual al anteriro, combo ++1 
-    // sino combo regresa = 1
-    // suma x combo
-    
-    // suma total de todas las sumas y lo mete al puntaje 
 
          public void Puntos(int[] lineas){
             int puntajeTotal = 0;

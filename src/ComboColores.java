@@ -41,7 +41,6 @@ public class ComboColores {
      * @return Nodo que se busca
      */
     public Color buscarColor(Color color, String name){ 
-         Imprimir(raiz); ///prueba
            if ( color != null){
                 if (color.nombre.equals(name)){
                     return color;
@@ -68,6 +67,9 @@ public class ComboColores {
  * @param mitad posicion del valor mas aproximado a la mitad de la lista 
  */
       public void ordenarLista(){
+        System.out.print("\npre cambio\n");
+        Imprimir(raiz); ///prueba
+
         listaOrdenacion = new ArrayList<Color>(); //limpieza lista
         copiarenArray(raiz);
         int tamano = listaOrdenacion.size();
@@ -90,6 +92,9 @@ public class ComboColores {
         }
         int mitad = (int) lista.length/2;
         rehacerArbol(true, mitad, lista, "n"); //rehace arbol a partir de la lista 
+        System.out.print("\npost cambio\n");
+        Imprimir(raiz); ///prueba
+        
     }
 
     public void Imprimir(Color color){
@@ -122,9 +127,6 @@ public class ComboColores {
                 rehacerArbol(false, place+1, lista, "r");
             }
         }
-        System.out.println("post cambio arbol");/// quitar 
-        Imprimir(raiz); ///prueba
-        
     }
 
     /**
@@ -153,9 +155,7 @@ public class ComboColores {
  */
     public void cambiarFrecuencia(String nombre){
         Color color = buscarColor(raiz, nombre);
-        System.out.print(color.nombre);///
         color.combo ++;
-        ordenarLista();
     }
 
 
