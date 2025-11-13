@@ -74,8 +74,7 @@ public class Tetris {
     }
     
     /**
-     * Asigna los puntos correspondientes por cada linea que se rompio (las lineas que se rompieron de forma tradicionas, es decir al llenar la fila)
-     * Ademas, revisa todas las lineas del tablero
+     * Asigna los puntos correspondientes por cada linea que se rompio (las lineas que se rompieron de forma tradicionas, es decir al llenar la fila). Ademas, revisa todas las lineas del tablero
      */
     public void ChequeoMatrizLineaLlena(){
         for (int i = 19; i > 0; i--){ //cada fila
