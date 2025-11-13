@@ -22,7 +22,6 @@ public class ComboColores {
 
     Color raiz;
     ArrayList <Color> listaOrdenacion;
-
     public ComboColores(){
         raiz = new Color("Rojo");
         raiz.left = new Color("Verde");
@@ -30,8 +29,6 @@ public class ComboColores {
         raiz.left.left = new Color ("Amarillo");
         raiz.left.right = new Color ("Morado");
     }
-
-
 
     /**
      * Busca en el arbol un color especifico
@@ -55,19 +52,18 @@ public class ComboColores {
             } else{
                 return null;
             }
-       
     }
 
 
 
 
-/**  Funcion que paso a paso reacomoda el arbol. Primero crea un Arraylist para sumarle todos los nodos, lo convierte en una lista normal mas sencilla de bubble sortear y manda a rehacer el arbol
- * @param listaOrdenacion Array al que se le van a sumar todos los nodos 
- * @param lista lista normal donde se agregaran los elementos del Array
- * @param contador sirve para llevar control de las posiciones en la lista
- * @param mitad posicion del valor mas aproximado a la mitad de la lista 
- */
-      public void ordenarLista(){
+    /**  Funcion que paso a paso reacomoda el arbol. Primero crea un Arraylist para sumarle todos los nodos, lo convierte en una lista normal mas sencilla de bubble sortear y manda a rehacer el arbol
+     * @param listaOrdenacion Array al que se le van a sumar todos los nodos 
+     * @param lista lista normal donde se agregaran los elementos del Array
+     * @param contador sirve para llevar control de las posiciones en la lista
+     * @param mitad posicion del valor mas aproximado a la mitad de la lista 
+     */
+    public void ordenarLista(){
         listaOrdenacion = new ArrayList<Color>(); //limpieza lista
         copiarenArray(raiz);
         int tamano = listaOrdenacion.size();
@@ -91,7 +87,10 @@ public class ComboColores {
         int mitad = (int) lista.length/2;
         rehacerArbol(true, mitad, lista, "n"); //rehace arbol a partir de la lista 
     }
-
+    /**
+     * imprime el arbol de colores en preorden
+     * @param color
+     */
     public void Imprimir(Color color){
         System.out.print(color.nombre);
         if (color.left != null){
@@ -103,7 +102,7 @@ public class ComboColores {
     }
 
     /**
-     *  rehace el arbol a partir de un dato ingresado como centro
+     * rehace el arbol a partir de un dato ingresado como centro
      * @param raiz cabeza/inicio del arbol. Valor del medio
      * @param lista lista ya ordenada de los colores segun su nivel de uso
      * @param place posicion en la lista de colores
@@ -124,7 +123,6 @@ public class ComboColores {
         }
         System.out.println("post cambio arbol");/// quitar 
         Imprimir(raiz); ///prueba
-        
     }
 
     /**
@@ -141,16 +139,14 @@ public class ComboColores {
         }
     }
     //FIN FUNCIONES PARA ARBOL
-   // CALCULO PARA PUNTAJE
+    // CALCULO PARA PUNTAJE
 
-    
-    
-/**
- * //cada vez que se rompe un cuadrito de suma a ese color 
- * @param sumado color al que se le sumara el uso
- * @param nombre color usado durante el combo
- * @raiz nodo central del arbol de Colores 
- */
+    /**
+     * //cada vez que se rompe un cuadrito de suma a ese color 
+     * @param sumado color al que se le sumara el uso
+     * @param nombre color usado durante el combo
+     * @raiz nodo central del arbol de Colores 
+     */
     public void cambiarFrecuencia(String nombre){
         Color color = buscarColor(raiz, nombre);
         System.out.print(color.nombre);///
@@ -158,15 +154,10 @@ public class ComboColores {
         ordenarLista();
     }
 
-
     public int  getValorColor(String nombre){
         Color color = buscarColor(raiz, nombre);
         return color.combo;
-
     }
-
-
-
 }
 
 
