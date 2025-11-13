@@ -1,19 +1,20 @@
 /**
  * Clase de manejo del juego
  * @author Andres, Bryan, Valeria
- * @version 2.0 */
+ * @version 2.0 
+ */
 import java.util.Scanner;
 public class Tetris {
     private Scanner input;
     private String[][] mapaJuego;
     private boolean vivo;
-    
-
-PantalladeJuego screen = new PantalladeJuego();
-ComboColores combos = new ComboColores();
+    private PantalladeJuego screen;
+    private ComboColores combos;
  
 
     public Tetris(){
+        screen = new PantalladeJuego();
+        combos = new ComboColores();
         mapaJuego = new String[20][10];
         llenarMapaJuego();
         vivo=true;
@@ -42,7 +43,7 @@ ComboColores combos = new ComboColores();
 
    
    /**
-    *  Limpia completamente el tablero de piezas
+    *  Limpia completamente el tablero de piezas, lo llena de "-" que son espacios vacios
     */
     private void llenarMapaJuego(){
         for(int i=0; i<20; i++){
@@ -81,10 +82,10 @@ ComboColores combos = new ComboColores();
    
 
 
-    //FALTA
+    
     /**
-     * chequea si las piezas han tocado el limite superior
-     * @return booleano de si toco techo de matrizF
+     * revisa si la fila de arriba esta vacia o no
+     * @return booleano que indica si hay algo en la fila de arriba
      */
 
     public boolean looseGame(){ /// que no pare al generar nueva pieza 
@@ -105,7 +106,7 @@ ComboColores combos = new ComboColores();
     /**
      * Chequea una linea entera especifica iniciando en la izquierda
      * @return booleano que te dice si esta full llena la linea
-     * @error no funciona bien si no comienza en la izquierda maxima
+     * @throws <Error> no funciona como se espera si no se empieza desde la posicion mas a la izquierda de la fila
      */
     public boolean chequeoLineaRomper(int y, int x){
         if ( x+1  >= 10){
@@ -116,11 +117,14 @@ ComboColores combos = new ComboColores();
         }else{
             return false;
         }
-     }
+    }
     
 
-
-     public void ChequeoMatrizLineaLlena(){
+    /**
+     * Asigna los puntos correspondientes por cada linea que se rompio (las lineas que se rompieron de forma tradicionas, es decir al llenar la fila)
+     * Ademas, revisa todas las lineas del tablero
+     */
+    public void ChequeoMatrizLineaLlena(){
         for (int i = 19; i > 0; i--){ //cada fila
             if (chequeoLineaRomper(i,0)){//suma puntos y rompe fila si es verdad
                 int[] lineas = new int[1];
@@ -134,11 +138,10 @@ ComboColores combos = new ComboColores();
 
 
   
-/**
- * especificamente borra una linea completa
- * ex: [1,2] borra todos los espacios de las filas 1 y 2 de la matriz
- *
- */ 
+    /**
+     * borra una linea completa especifica, o varias
+     * @param lineas lista que contiene las referencias(los numeros que represesentan) de todas las lineas que deben ser borradas
+     */ 
      public void limpiarLineas(int[] lineas){ 
         for ( int x : lineas ){
             for (int i = 0; i < mapaJuego[x].length; i++){
@@ -150,11 +153,11 @@ ComboColores combos = new ComboColores();
     
 
 
-     /**
-      * Va elemento por elemento en una fila llena agregando el uso del color al arbol
-      @param color color de ese elemento de linea en especifico
-      @error al iniciar, debe comenzar con el espacio 0 de la fila
-      */
+    /**
+     * Va elemento por elemento en una fila llena agregando el uso del color al arbol
+     * @param color color de ese elemento de linea en especifico
+     * @error al iniciar, debe comenzar con el espacio 0 de la fila
+     */
     public void agregarUsoColoresLinea(int y){
         for ( int i = 0; i < 10 ; i++){
             String color = colorPedazo (y, i);
@@ -163,10 +166,10 @@ ComboColores combos = new ComboColores();
 
      }
 
-     /**
-      * chequea color del pedazo y lo devuleve
-      * @return color del pedazo en formato String
-      */
+    /**
+     * chequea color del pedazo y lo devuleve
+     * @return color del pedazo en formato String
+     */
     public String colorPedazo(int y, int x){
           String color = "";
         if (mapaJuego[y][x].contains(Extras.Amarillo)){
@@ -221,7 +224,7 @@ ComboColores combos = new ComboColores();
 
 
 
-    //funcion para bajar lineas superirores restantes despues de borrar 
+    
 
 
   
@@ -257,31 +260,35 @@ ComboColores combos = new ComboColores();
     
     // suma total de todas las sumas y lo mete al puntaje 
 
-         public void Puntos(int[] lineas){
-            int puntajeTotal = 0;
-            int combo = 1;
-            String racha = "";
-            String coloractual;
-            for (int y : lineas){
-                int puntos = 0;
-                agregarUsoColoresLinea(y); //agrega al arbol los usos de linea entera
-                for (int j = 0; j < 10; j++){ // suma los puntajes por cada color en la linea
-                    String colorpedazo = colorPedazo(y,j);
-                    int puntosColor = combos.getValorColor(colorpedazo);
-                    puntos += puntosColor;
-                }
-                coloractual = hallarColorDominante(y);
-                if (racha == coloractual){
-                    combo++;
-                }else{
-                    racha = coloractual;
-                    combo = 1;
-                }
-                puntajeTotal += puntos;
+    /**
+     * Recive las lineas que se rompieron y asigna los puntos correspondientes y asigna los valores correspoondientes de combo
+     * @param lineas
+     */
+    public void Puntos(int[] lineas){
+        int puntajeTotal = 0;
+        int combo = 1;
+        String racha = "";
+        String coloractual;
+        for (int y : lineas){
+            int puntos = 0;
+            agregarUsoColoresLinea(y); //agrega al arbol los usos de linea entera
+            for (int j = 0; j < 10; j++){ // suma los puntajes por cada color en la linea
+                String colorpedazo = colorPedazo(y,j);
+                int puntosColor = combos.getValorColor(colorpedazo);
+                puntos += puntosColor;
             }
-                screen.setPuntaje(puntajeTotal*combo);
-                limpiarLineas(lineas);
+            coloractual = hallarColorDominante(y);
+            if (racha == coloractual){
+                combo++;
+            }else{
+                racha = coloractual;
+                combo = 1;
             }
+            puntajeTotal += puntos;
+        }
+        screen.setPuntaje(puntajeTotal*combo);
+        limpiarLineas(lineas);
+    }
 
 
 
