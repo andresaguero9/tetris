@@ -3,15 +3,11 @@
  * @author Andres, Bryan, Valeria
  * @version 2.0 
  */
-import java.util.Scanner;
 public class Tetris {
-    private Scanner input;
     private String[][] mapaJuego;
     private boolean vivo;
     private PantalladeJuego screen;
     private ComboColores combos;
- 
-
     public Tetris(){
         screen = new PantalladeJuego();
         combos = new ComboColores();
@@ -31,20 +27,14 @@ public class Tetris {
             mapaJuego = grav.getPostmapa();
             screen.imprimirMapaJuego(mapaJuego);
         }
-
-
         if (!vivo){
             System.out.print("LOSS");
         }
-
-      
     }
 
-
-   
-   /**
-    *  Limpia completamente el tablero de piezas, lo llena de "-" que son espacios vacios
-    */
+    /**
+     *  Limpia completamente el tablero de piezas, lo llena de "-" que son espacios vacios
+     */
     private void llenarMapaJuego(){
         for(int i=0; i<20; i++){
             for(int j=0; j<10; j++){
@@ -53,41 +43,10 @@ public class Tetris {
         }
     }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-   
-
-
-    
     /**
      * revisa si la fila de arriba esta vacia o no
      * @return booleano que indica si hay algo en la fila de arriba
      */
-
     public boolean looseGame(){ /// que no pare al generar nueva pieza 
         boolean collusion = false;
         for (int i = 0; i < 10 ; i++){
@@ -97,11 +56,6 @@ public class Tetris {
         }
         return collusion;  
     }
-
-    
-
-
-
 
     /**
      * Chequea una linea entera especifica iniciando en la izquierda
@@ -119,7 +73,6 @@ public class Tetris {
         }
     }
     
-
     /**
      * Asigna los puntos correspondientes por cada linea que se rompio (las lineas que se rompieron de forma tradicionas, es decir al llenar la fila)
      * Ademas, revisa todas las lineas del tablero
@@ -133,10 +86,6 @@ public class Tetris {
             }
         }
     }
-
-
-
-
   
     /**
      * borra una linea completa especifica, o varias
@@ -150,9 +99,6 @@ public class Tetris {
         }
     }
     
-    
-
-
     /**
      * Va elemento por elemento en una fila llena agregando el uso del color al arbol
      * @param color color de ese elemento de linea en especifico
@@ -162,9 +108,8 @@ public class Tetris {
         for ( int i = 0; i < 10 ; i++){
             String color = colorPedazo (y, i);
             combos.cambiarFrecuencia(color);
+        }
     }
-
-     }
 
     /**
      * chequea color del pedazo y lo devuleve
@@ -220,46 +165,6 @@ public class Tetris {
         
     }
 
-
-
-
-
-    
-
-
-  
-
-
-
-    //resumen:
-    //chequeoLineaRomper == true si linea esta llena
-    //limpiarLineas == limpia todas las linea en una lista  de x recibida 
-    //agregarUsoColoresLinea == va elemento por elemento en una linea sumando uso a cada color
-    //colorPedazo == devuleve String color de linea
-    //hallarColorDominante == da ese dato de una linea en especifico
-
-
-
-    //public int calcularPuntos(String nombre){
-    //inicio
-    //combo = 1
-    //rompe linea
-    //agregar frecuencia a cada color
-    //suma las frecuancias de los colores existemtes en esa fila   
-    //chequea color dominante de cada linea abajo hacia arriba
-    //get puntaje  (suma x combo)  //screen.actualizarPuntaje();
-    //posterior
-     //rompe linea
-    //agregar frecuencia a cada color
-    //suma las frecuancias de los colores existemtes en esa fila 
-    //chequea color dominante de cada linea abajo hacia arriba
-    //calcula dano:
-    // si color dominante es igual al anteriro, combo ++1 
-    // sino combo regresa = 1
-    // suma x combo
-    
-    // suma total de todas las sumas y lo mete al puntaje 
-
     /**
      * Recive las lineas que se rompieron y asigna los puntos correspondientes y asigna los valores correspoondientes de combo
      * @param lineas
@@ -289,17 +194,6 @@ public class Tetris {
         screen.setPuntaje(puntajeTotal*combo);
         limpiarLineas(lineas);
     }
-
-
-
-        
-
-
-
-
-
-
-
 }
 
 
