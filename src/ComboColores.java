@@ -8,12 +8,12 @@ public class ComboColores {
 
         public Color(){
             combo = 1;
-            nombre = "No Color";
+            nombre = "vacio";
             left = null;
             right = null;
         }
-        public Color(String nombre){
-            this.nombre = nombre;
+        public Color(String name){
+            nombre = name;
             combo = 1;
             left = null;
             right = null;
@@ -21,15 +21,14 @@ public class ComboColores {
     }
 
     Color raiz;
-    ArrayList <Color> listaOrdenacion = new ArrayList<>();
+    ArrayList <Color> listaOrdenacion;
 
     public ComboColores(){
         raiz = new Color("Rojo");
         raiz.left = new Color("Verde");
-        raiz.left.left = new Color ("Azul");
-        raiz.left.left.left = new Color ("Amarillo");
-        raiz.left.left.left.left = new Color ("Morado");
-         raiz.left.left.left.left = new Color ("Blanco");
+        raiz.right = new Color ("Azul");
+        raiz.left.left = new Color ("Amarillo");
+        raiz.left.right = new Color ("Morado");
     }
 
 
@@ -41,19 +40,22 @@ public class ComboColores {
      * @error debe ingresarse la raiz al inicializar la funcion
      * @return Nodo que se busca
      */
-    public Color buscarColor(Color color, String nombre){ //sin probar
-        Color temp = color;
-        Color found = null;
-        if (temp.nombre == nombre){
-            found = temp;
-        }else{
-            if (temp.left != null){
-                found = buscarColor (temp.left, nombre);
-            }else if (temp.right != null){
-                found = buscarColor (temp.right, nombre);
+    public Color buscarColor(Color color, String name){ 
+         Imprimir(raiz); ///prueba
+           if ( color != null){
+                if (color.nombre.equals(name)){
+                    return color;
+                }else{
+                    Color hallado = buscarColor(color.left, name);
+                    if ( hallado == null){
+                        hallado = buscarColor(color.right,name);
+                    }
+                    return hallado;
+                }
+            } else{
+                return null;
             }
-        }
-        return found;
+       
     }
 
 
@@ -66,8 +68,7 @@ public class ComboColores {
  * @param mitad posicion del valor mas aproximado a la mitad de la lista 
  */
       public void ordenarLista(){
-        listaOrdenacion = null;
-        ArrayList <Color> listaOrdenacion = new ArrayList<>(); //limpieza lista
+        listaOrdenacion = new ArrayList<Color>(); //limpieza lista
         copiarenArray(raiz);
         int tamano = listaOrdenacion.size();
         Color[] lista = new Color[tamano];
@@ -88,10 +89,18 @@ public class ComboColores {
             }
         }
         int mitad = (int) lista.length/2;
-        rehacerArbol(true, mitad, lista); //rehace arbol a partir de la lista 
+        rehacerArbol(true, mitad, lista, "n"); //rehace arbol a partir de la lista 
     }
 
-
+    public void Imprimir(Color color){
+        System.out.print(color.nombre);
+        if (color.left != null){
+            Imprimir(color.left);
+        }
+        if (color.right != null){
+            Imprimir(color.right);
+        } 
+    }
 
     /**
      *  rehace el arbol a partir de un dato ingresado como centro
@@ -100,19 +109,21 @@ public class ComboColores {
      * @param place posicion en la lista de colores
      * @error si corre, pero da malos resultados si no se mete el valor del medio.
      */
-    public void rehacerArbol(boolean start, int place , Color[]lista){
+    public void rehacerArbol(boolean start, int place , Color[]lista, String direccion){
         if (start){
             raiz = lista[place];
+        }else{
+            if (place-1 >= 0 && direccion != "r"){
+                lista[place].left = lista[place-1];
+                rehacerArbol(false, place-1, lista, "l");
+            }
+            if (place+1 <= 5 && direccion != "l"){
+                lista[place].right = lista[place+1];
+                rehacerArbol(false, place+1, lista, "r");
+            }
         }
-        if (lista[place-1] != null){
-            lista[place].left = lista[place-1];
-            rehacerArbol(false, place-1, lista);
-
-        }
-        if (lista[place+1] != null){
-            lista[place].right = lista[place+1];
-            rehacerArbol(false, place+1, lista);
-        }
+        System.out.println("post cambio arbol");/// quitar 
+        Imprimir(raiz); ///prueba
         
     }
 
@@ -141,8 +152,9 @@ public class ComboColores {
  * @raiz nodo central del arbol de Colores 
  */
     public void cambiarFrecuencia(String nombre){
-        Color sumado = buscarColor(raiz, nombre);
-        sumado.combo ++;
+        Color color = buscarColor(raiz, nombre);
+        System.out.print(color.nombre);///
+        color.combo ++;
         ordenarLista();
     }
 
