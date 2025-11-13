@@ -1,16 +1,15 @@
+/**
+ * Mantiene el control de lo que se le muestra al usuario, es decir el mapa del juego y el puntaje
+ */
 public class PantalladeJuego {
     int puntaje;
-
-
     public PantalladeJuego(){
         int puntaje = 0;
     }
     
-
-    
     /**
-     *  Actualiza el tablero en la terminal
-     * 
+     * Actualiza el estado de la terminal
+     * @param mapaJuego simplemente es el mapa que se debe imprimir
      */
     public void imprimirMapaJuego(String[][] mapaJuego){
         System.out.println();
@@ -23,12 +22,7 @@ public class PantalladeJuego {
         System.out.println("PUNTAJE: " + puntaje);
     }
 
-
     public void setPuntaje( int newPoints){
         puntaje += newPoints;
     }
-   
-
-
-
 }
