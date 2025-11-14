@@ -1,4 +1,6 @@
+import java.util.List;
 import java.util.ArrayList;
+import java.util.Collections;
 public class ComboColores {
     private class Color{
         public int combo;
@@ -21,7 +23,6 @@ public class ComboColores {
     }
 
     Color raiz;
-    ArrayList <Color> listaOrdenacion;
 
     public ComboColores(){
         raiz = new Color("Rojo");
@@ -41,71 +42,68 @@ public class ComboColores {
      * @return Nodo que se busca
      */
     public Color buscarColor(Color color, String name){ 
-           if ( color != null){
-                if (color.nombre.equals(name)){
-                    return color;
-                }else{
-                    Color hallado = buscarColor(color.left, name);
-                    if ( hallado == null){
-                        hallado = buscarColor(color.right,name);
-                    }
-                    return hallado;
-                }
-            } else{
-                return null;
+        if (color.nombre.equals(name)){
+            return color;
+        }else{
+            Color hallado = null;
+            if (color.left != null){
+                hallado = buscarColor(color.left, name);
             }
-       
+            if (hallado == null && color.right != null){
+                hallado = buscarColor(color.right,name);
+            }
+            return hallado;
+        }
     }
 
 
 
 
-/**  Funcion que paso a paso reacomoda el arbol. Primero crea un Arraylist para sumarle todos los nodos, lo convierte en una lista normal mas sencilla de bubble sortear y manda a rehacer el arbol
- * @param listaOrdenacion Array al que se le van a sumar todos los nodos 
- * @param lista lista normal donde se agregaran los elementos del Array
- * @param contador sirve para llevar control de las posiciones en la lista
+/**  Funcion que paso a paso reacomoda el arbol.
+ * @param lista lista normal donde se agregaran los elementos 
  * @param mitad posicion del valor mas aproximado a la mitad de la lista 
  */
       public void ordenarLista(){
         System.out.print("\npre cambio\n");
-        Imprimir(raiz); ///prueba
-
-        listaOrdenacion = new ArrayList<Color>(); //limpieza lista
-        copiarenArray(raiz);
-        int tamano = listaOrdenacion.size();
-        Color[] lista = new Color[tamano];
-        int contador = 0;
-        for (Color c : listaOrdenacion){ //copia del arraylista a una lista normal + manipulable 
-            lista[contador] = c;
-            contador++;
-        }
-
+        
+        List<Color> lista = hacerLista(raiz);
         //bubble sort
+        int tamano = lista.size();
         for (int i = 0; i < tamano - 1; i++){
             for (int j = 0; j < tamano-i-1; j++){
-                if (lista[j].combo > lista[j+1].combo){
-                    Color temp = lista[j];
-                    lista[j] =  lista[j+1];
-                    lista[j+1] = temp;   
+                if (lista.get(j).combo > lista.get(j+1).combo){
+                    Collections.swap(lista, j , j+1);
                 }     
             }
         }
-        int mitad = (int) lista.length/2;
-        rehacerArbol(true, mitad, lista, "n"); //rehace arbol a partir de la lista 
+        raiz = lista.get((lista.size()/2));
+        rehacerArbol( raiz, lista); //rehace arbol a partir de la lista 
         System.out.print("\npost cambio\n");
-        Imprimir(raiz); ///prueba
         
     }
 
-    public void Imprimir(Color color){
-        System.out.print(color.nombre);
-        if (color.left != null){
-            Imprimir(color.left);
-        }
-        if (color.right != null){
-            Imprimir(color.right);
-        } 
+
+       /**
+     * Crea lista de los nodos del arbol Colores. Pre Order
+     * @param listaOrdenacion lista donde se copiaran los elementos
+     */
+    private List<Color>  hacerLista(Color color){ 
+        List<Color> listaOrdenacion = new ArrayList <> (); 
+        inOrderCopia(raiz, listaOrdenacion);
+        return listaOrdenacion;
     }
+
+
+    private void inOrderCopia(Color color, List<Color> listaOrdenacion){
+        if (color.left != null){
+            inOrderCopia(color.left,listaOrdenacion );
+        }
+        listaOrdenacion.add(color);
+        if (color.right != null){
+            inOrderCopia(color.right,listaOrdenacion );
+        }
+    }
+
 
     /**
      *  rehace el arbol a partir de un dato ingresado como centro
@@ -114,37 +112,44 @@ public class ComboColores {
      * @param place posicion en la lista de colores
      * @error si corre, pero da malos resultados si no se mete el valor del medio.
      */
-    public void rehacerArbol(boolean start, int place , Color[]lista, String direccion){
-        if (start){
-            raiz = lista[place];
-        }else{
-            if (place-1 >= 0 && direccion != "r"){
-                lista[place].left = lista[place-1];
-                rehacerArbol(false, place-1, lista, "l");
+    public void rehacerArbol(Color parent,List<Color> lista){ //preOrder
+            parent.left = lista.get(lista.indexOf(parent)-1);
+            List<Color> sublistLeft = lista.subList(0, lista.indexOf(parent.left));
+            if (lista.indexOf(parent.left) != 0){
+                if (lista.indexOf(parent.left) == 1){
+                    parent.left.left = lista.get(0);
+                }else{
+                    parent.left.left = sublistLeft.get((sublistLeft.size()/2));
+                    rehacerArbol(parent.left.left , sublistLeft);
+                }    
             }
-            if (place+1 <= 5 && direccion != "l"){
-                lista[place].right = lista[place+1];
-                rehacerArbol(false, place+1, lista, "r");
+            parent.right = lista.get(lista.indexOf(parent)+1);
+            List<Color> sublistRight = lista.subList(lista.indexOf(parent.right)+1, lista.size());  
+            if (lista.indexOf(parent.right) != lista.size()-1){
+                if (lista.indexOf(parent.right) == lista.size()-2){
+                    parent.right.right = lista.get(lista.size()-1);
+                }else{
+                    parent.right.right = sublistRight.get((sublistRight.size()/2));
+                    rehacerArbol( parent.right.right, sublistRight);
+                }
             }
-        }
-    }
+     }
+;
 
-    /**
-     * Crea Arraylist de los nodos del arbol Colores. Pre Order
-     * @param listaOrdenacion lista donde se copiaran los elementos
-     */
-    public void copiarenArray(Color color){ 
-        listaOrdenacion.add(color);
+
+    public void Imprimir(Color color){
+        System.out.print(color.nombre);
         if (color.left != null){
-            copiarenArray(color.left);
-        }
-        if (color.right != null){
-            copiarenArray(color.right);
+            Imprimir(color.left);
+        }else if (color.right != null){
+            Imprimir(color.right);
+        }else{
+            return;
         }
     }
-    //FIN FUNCIONES PARA ARBOL
-   // CALCULO PARA PUNTAJE
 
+    
+ 
     
     
 /**
@@ -155,7 +160,7 @@ public class ComboColores {
  */
     public void cambiarFrecuencia(String nombre){
         Color color = buscarColor(raiz, nombre);
-        color.combo ++;
+        color.combo += 1;
     }
 
 

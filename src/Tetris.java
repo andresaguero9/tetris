@@ -124,7 +124,6 @@ public class Tetris {
                 int[] lineas = new int[1];
                 lineas[0] = i;
                 Puntos(lineas);
-                combos.ordenarLista();
             }
         }
     }
@@ -241,6 +240,7 @@ public class Tetris {
             }
                 screen.setPuntaje(puntajeTotal*combo);
                 limpiarLineas(lineas);
+                combos.ordenarLista();
             }
 
 
