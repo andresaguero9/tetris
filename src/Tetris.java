@@ -240,7 +240,7 @@ public class Tetris {
             }
                 screen.setPuntaje(puntajeTotal*combo);
                 limpiarLineas(lineas);
-                combos.ordenarLista();
+                combos.ordenar();
             }
 
 

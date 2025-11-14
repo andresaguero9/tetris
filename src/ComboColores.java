@@ -63,9 +63,10 @@ public class ComboColores {
  * @param lista lista normal donde se agregaran los elementos 
  * @param mitad posicion del valor mas aproximado a la mitad de la lista 
  */
-      public void ordenarLista(){
+      public void ordenar(){
         System.out.print("\npre cambio\n");
-        
+        Imprimir(raiz);
+
         List<Color> lista = hacerLista(raiz);
         //bubble sort
         int tamano = lista.size();
@@ -79,7 +80,7 @@ public class ComboColores {
         raiz = lista.get((lista.size()/2));
         rehacerArbol( raiz, lista); //rehace arbol a partir de la lista 
         System.out.print("\npost cambio\n");
-        
+        Imprimir(raiz);
     }
 
 
@@ -95,12 +96,14 @@ public class ComboColores {
 
 
     private void inOrderCopia(Color color, List<Color> listaOrdenacion){
-        if (color.left != null){
-            inOrderCopia(color.left,listaOrdenacion );
-        }
-        listaOrdenacion.add(color);
-        if (color.right != null){
-            inOrderCopia(color.right,listaOrdenacion );
+        if ( color != null){
+            if (color.left != null){
+                inOrderCopia(color.left,listaOrdenacion );
+            }
+            listaOrdenacion.add(color);
+            if (color.right != null){
+                inOrderCopia(color.right,listaOrdenacion );
+            }
         }
     }
 
@@ -118,6 +121,9 @@ public class ComboColores {
             if (lista.indexOf(parent.left) != 0){
                 if (lista.indexOf(parent.left) == 1){
                     parent.left.left = lista.get(0);
+                    Color fin = parent.left.left;
+                    fin.left = null;
+                    fin.right = null;
                 }else{
                     parent.left.left = sublistLeft.get((sublistLeft.size()/2));
                     rehacerArbol(parent.left.left , sublistLeft);
@@ -128,6 +134,9 @@ public class ComboColores {
             if (lista.indexOf(parent.right) != lista.size()-1){
                 if (lista.indexOf(parent.right) == lista.size()-2){
                     parent.right.right = lista.get(lista.size()-1);
+                    Color finn = parent.right.right;
+                    finn.left = null;
+                    finn.right = null;
                 }else{
                     parent.right.right = sublistRight.get((sublistRight.size()/2));
                     rehacerArbol( parent.right.right, sublistRight);
