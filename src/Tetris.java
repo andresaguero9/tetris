@@ -135,7 +135,7 @@ public class Tetris {
         if ( x+1  >= 10){
             return true;
            
-        }else if ( x+1 < 10 && mapaJuego [y][x+1] != "-"){
+        }else if ( x+1 < 10 && mapaJuego [y][x+1] != "-" && mapaJuego[y][x] != "-"){
             return chequeoLineaRomper(y, x+1);
         }else{
             return false;
