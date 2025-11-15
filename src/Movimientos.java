@@ -1,5 +1,10 @@
-import java.util.Scanner;
+/**
+ * Se encarga de hacer que las piezas se muevan para abajo, la izquierda, la derecha y roten tanto para la derecha como para la izquierda
+ * @author Andres, Bryan, Valeria
+ * @version 2.0
+ */
 
+import java.util.Scanner;
 public class Movimientos {
     private Scanner input;
     int y1;
@@ -15,9 +20,7 @@ public class Movimientos {
     String[] pedazos;
     PantalladeJuego screen;
 
-
     public Movimientos( Pieza piz,String[][] mapa, PantalladeJuego pantalla){
-
         mapaJuego= mapa;
         screen = pantalla;
         y1 = piz.getY1();
@@ -90,6 +93,12 @@ public class Movimientos {
         } 
     }
 
+
+
+    /**
+     * Getter para el mapa del juego
+     * @return el mapa del juego ojala modificado por la clase
+     */
     public String [][] getPostmapa(){
         return mapaJuego;
     }
