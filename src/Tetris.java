@@ -20,7 +20,7 @@ public class Tetris {
         ganar = false;
         puntajeMaximo = 100;
 
-        while(vivo == true || ganar == false){ 
+        while(vivo == true && ganar == false){ 
             Pieza piz = new Pieza(mapaJuego);
             mapaJuego = piz.getPiezainMapa();  //version mapa ya con pieza
             screen.imprimirMapaJuego(mapaJuego);
@@ -83,7 +83,7 @@ public class Tetris {
      * @return booleano de si toco techo de matriz
      */
 
-    public boolean looseGame(){ /// que no pare al generar nueva pieza 
+    public boolean looseGame(){ 
         boolean collusion = false;
         for (int i = 0; i < 10 ; i++){
             boolean chequeo = chequeoColumnas(0,i);
@@ -101,13 +101,18 @@ public class Tetris {
      * @error columna y debe siempre comenzar con un 0 introducido.
      */
     public boolean chequeoColumnas(int y, int x){
-        if (y == 19){
-            return true;
-        } else if (mapaJuego[y+1][x] != "-" && y+1 < 20){
-            return chequeoColumnas(y+1, x);
+        if (mapaJuego[y][x] !=  "-"){
+                if (y == 19){
+                     return true;
+                } else if (mapaJuego[y+1][x] != "-" && y+1 < 20){
+                return chequeoColumnas(y+1, x);
+                 }else{
+                     return false;
+                 }
         }else{
             return false;
         }
+        
     }
     
 
@@ -175,7 +180,6 @@ public class Tetris {
       */
     public void agregarUsoColoresLinea(int y){
         System.out.print("arbol antes d emandara reordenar");
-        combos.Imprimir(combos.getRaiz());
         for ( int i = 0; i < 10 ; i++){
             String color = colorPedazo (y, i);
             combos.cambiarFrecuencia(color);
