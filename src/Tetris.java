@@ -1,13 +1,14 @@
 /**
  * Clase de manejo del juego
  * @author Andres, Bryan, Valeria
- * @version 2.0 */
+ * @version 2.0 
+ * */
 public class Tetris {
     private String[][] mapaJuego;
     private boolean vivo;
     private boolean ganar;
-    PantalladeJuego screen;
-    ComboColores combos;
+    private PantalladeJuego screen;
+    private ComboColores combos;
  
 
     public Tetris(){
@@ -19,34 +20,26 @@ public class Tetris {
         ganar = false;
 
         while(vivo == true && ganar == false){ 
-            Pieza piz = new Pieza(mapaJuego);
+            Pieza piz = new Pieza(mapaJuego); //genera nueva pieza
             mapaJuego = piz.getPiezainMapa();  //version mapa ya con pieza
-            screen.imprimirMapaJuego(mapaJuego);
-            Movimientos mov = new Movimientos(piz,mapaJuego, screen);
-            mapaJuego = mov.getPostmapa();
+            screen.imprimirMapaJuego(mapaJuego); 
+            Movimientos mov = new Movimientos(piz,mapaJuego, screen); //mobilidad de la pieza
+            mapaJuego = mov.getPostmapa();//devuleve matriz actual
             piz = null;
             mov = null;;
-            ChequeoMatrizLineaLlena();
-            Gravedad grav = new Gravedad(mapaJuego);
-            mapaJuego = grav.getPostmapa();
+            chequeoMatrizLineaLlena(); //chequeo de lineas
+            Gravedad grav = new Gravedad(mapaJuego); 
+            mapaJuego = grav.getPostmapa(); 
             screen.imprimirMapaJuego(mapaJuego);
             vivo = !looseGame();
         }
 
-
         if (!vivo){
             System.out.print("Ha perdido.");
         }
-
-      
     }
 
 
-
-
-
-
-   
    /**
     *  Limpia completamente el tablero de piezas
     */
@@ -58,20 +51,14 @@ public class Tetris {
         }
     }
 
-
-
-
-
-
-
     /**
      * chequea si las piezas han tocado el limite superior
      * @param collusion dice si existe una colision entre el techo y la montana de piezas
-     * @chequeo verifica si una columan en especifico esta llena
+     * @param chequeo verifica si una columan en especifico esta llena
      * @return booleano de si toco techo de matriz
      */
 
-    public boolean looseGame(){ 
+    private boolean looseGame(){ 
         boolean collusion = false;
         for (int i = 0; i < 10 ; i++){
             boolean chequeo = chequeoColumnas(0,i);
@@ -88,7 +75,7 @@ public class Tetris {
      * @return true si esta llena
      * @error columna y debe siempre comenzar con un 0 introducido.
      */
-    public boolean chequeoColumnas(int y, int x){
+    private boolean chequeoColumnas(int y, int x){
         if (mapaJuego[y][x] !=  "-"){
                 if (y == 19){
                      return true;
@@ -103,10 +90,14 @@ public class Tetris {
         
     }
     
-
-
-
-    public int[] ColoresColumna(int x){
+    /**
+     *  va espacio por espacio en una columna verificando si se crea ua racha de 4 elementos con el mismo color
+     * @param colorRacha color que se va repitiendo
+     * @param listaCombo lista que guarda los colores conforme se van repitiendo
+     * @param listaFinal lista a devolver, con las filas a las que pertenecen los colores repetidos
+     * @return lista de filas a borrar
+     */
+    private int[] coloresColumna(int x){
         String colorRacha = "";
         int[] listaCombo = new int[4];
         int[] listaFinal = null;
@@ -114,7 +105,7 @@ public class Tetris {
         for (int i = 19 ; i >= 0; i --){
             if( !mapaJuego[i][x].equals("-")){
                  String colorActual = colorPedazo(i,x);
-                if (colorRacha.equals(colorActual)){
+                if (colorRacha.equals(colorActual)){ //mantiene la racha
                     contador++;
                     listaCombo[contador] = i;
                     if (contador >= 3){
@@ -122,7 +113,7 @@ public class Tetris {
                         break;
                     }
                 }else{
-                    colorRacha = colorActual;
+                    colorRacha = colorActual; //si se rompe la racha
                     listaCombo = null;
                     listaCombo = new int[4];
                     contador = 0;
@@ -140,7 +131,7 @@ public class Tetris {
      * @return booleano que te dice si esta full llena la linea
      * @error no funciona bien si no comienza en la izquierda maxima
      */
-    public boolean chequeoLineaRomper(int y, int x){
+    private boolean chequeoLineaRomper(int y, int x){
         if ( x+1  >= 10){
             return true;
            
@@ -152,22 +143,27 @@ public class Tetris {
      }
     
 
-
-     public void ChequeoMatrizLineaLlena(){
+     /**
+      * verifica el caso de si una linea esta llena y tambien de si se repite un color 4 veces
+      * @param huboCambio true si se modifico la frecuencia de los colores
+      * @param lineas lista de 1 linea a meter en Puntos
+      * @param columnas lista de filas a meter en Puntos
+      */
+     private void chequeoMatrizLineaLlena(){
         boolean huboCambio = false;
         for (int i = 19; i > 0; i--){ //cada fila
             if (chequeoLineaRomper(i,0)){ //suma puntos y rompe fila si es verdad
                 int[] lineas = new int[1];
                 lineas[0] = i;
-                Puntos(lineas);
+                puntos(lineas);
                 huboCambio = true;
             }
         }
         boolean huboCambio2 = false;
         for (int i = 0; i < mapaJuego[0].length ; i++){
-            int[] columnas = ColoresColumna(i);
+            int[] columnas = coloresColumna(i);
             if (columnas != null){
-                Puntos(columnas);
+                puntos(columnas);
                 huboCambio2 = true;
             }
         } 
@@ -183,10 +179,9 @@ public class Tetris {
   
 /**
  * especificamente borra una linea completa
- * ex: [1,2] borra todos los espacios de las filas 1 y 2 de la matriz
  *
  */ 
-     public void limpiarLineas(int[] lineas){ 
+     private void limpiarLineas(int[] lineas){ 
         for ( int x : lineas ){
             for (int i = 0; i < mapaJuego[x].length; i++){
                 mapaJuego[x][i] = "-";
@@ -194,15 +189,12 @@ public class Tetris {
         }
     }
     
-    
-
-
      /**
       * Va elemento por elemento en una fila llena agregando el uso del color al arbol
       @param color color de ese elemento de linea en especifico
       @error al iniciar, debe comenzar con el espacio 0 de la fila
       */
-    public void agregarUsoColoresLinea(int y){
+    private void agregarUsoColoresLinea(int y){
         for ( int i = 0; i < 10 ; i++){
             if (!mapaJuego[y][i].equals("-")){
                 String color = colorPedazo (y, i);
@@ -216,7 +208,7 @@ public class Tetris {
       * chequea color del pedazo y lo devuleve
       * @return color del pedazo en formato String
       */
-    public String colorPedazo(int y, int x){
+    private String colorPedazo(int y, int x){
           String color = "";
         if (mapaJuego[y][x].contains(Extras.Amarillo)){
             color = "Amarillo";
@@ -238,7 +230,7 @@ public class Tetris {
      * @param listaColoresNombres guarda los nombres de cada color y tiene relacion == posicion con listaColores
      * @return string con color dominante de esa linea
      */
-    public String hallarColorDominante(int y){
+    private String hallarColorDominante(int y){
         int rojo = 0; int azul = 0; int amarillo = 0; int morado = 0; int verde = 0;
         for (int i = 0; i < 10; i++){
             String color = colorPedazo(y,i);
@@ -263,13 +255,19 @@ public class Tetris {
             }
         }
         return listaColoresNombres[dominante];
-        
     }
 
         /**
-         * Funcion
+         * Funcion que realiza todos los calculos para agregar a la puntuacion y luego borra las lineas
+         * @param puntajeTotal cantidad a sumar al puntaje
+         * @param combo numero por el que se multiplica el puntaje conseguido en caso de repetir dominante
+         * @param racha num de colores repetidos seguidos
+         * @param coloractual color del pedazo actual dominante
+         * @param colorpedazo color de un pedazo en especifico de la matriz
+         * @param puntosColor puntos a sumar dependiendo del valor de un color en especifico en el arbol
+         * 
          */
-         public void Puntos(int[] lineas){
+         private void puntos(int[] lineas){
             int puntajeTotal = 0;
             int combo = 1;
             String racha = "";

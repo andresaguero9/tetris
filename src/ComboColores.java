@@ -70,7 +70,6 @@ public class ComboColores {
      * @param mitad posicion del valor mas aproximado a la mitad de la lista 
      */
       public void ordenar(){
-        System.out.print("\npre cambio\n");
 
         List<Color> lista = hacerLista(raiz);
         //bubble sort
@@ -81,9 +80,6 @@ public class ComboColores {
                     Collections.swap(lista, j , j+1);
                 }     
             }
-        }
-        if (lista.size() == 0){
-            System.out.println("lista esta vacia");
         }
         limpiarReferencias(lista);
         rehacerArbol(lista);
