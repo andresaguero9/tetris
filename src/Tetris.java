@@ -106,30 +106,32 @@ public class Tetris {
 
 
 
-    public boolean ColoresColumna(int x){
+    public int[] ColoresColumna(int x){
         String colorRacha = "";
         int[] listaCombo = new int[4];
+        int[] listaFinal = null;
         int contador = 0;
-        boolean chequeo = false;
         for (int i = 19 ; i >= 0; i --){
-            String colorActual = colorPedazo(i,x);
-            if (colorRacha.equals(colorActual)){
-                listaCombo[contador] = i;
-                contador++;
-                if (contador == 3){
-                    System.out.println(" encontro");
-                    chequeo = true;
-                    break;
+            if( !mapaJuego[i][x].equals("-")){
+                 String colorActual = colorPedazo(i,x);
+                if (colorRacha.equals(colorActual)){
+                    contador++;
+                    listaCombo[contador] = i;
+                    if (contador >= 3){
+                        listaFinal = listaCombo;
+                        break;
+                    }
+                }else{
+                    colorRacha = colorActual;
+                    listaCombo = null;
+                    listaCombo = new int[4];
+                    contador = 0;
+                    listaCombo[contador] = i;
                 }
-            }else{
-                System.out.println("reiniciar");
-                colorRacha = colorActual;
-                listaCombo = null;
-                listaCombo = new int[4];
-                contador = 0;
             }
+        
         }
-        return chequeo;
+        return listaFinal;
     }
 
 
@@ -161,12 +163,16 @@ public class Tetris {
                 huboCambio = true;
             }
         }
+        boolean huboCambio2 = false;
         for (int i = 0; i < mapaJuego[0].length ; i++){
-            ColoresColumna(i);
-        }
-        
-        if (huboCambio == true){
-                 combos.ordenar();
+            int[] columnas = ColoresColumna(i);
+            if (columnas != null){
+                Puntos(columnas);
+                huboCambio2 = true;
+            }
+        } 
+        if (huboCambio == true || huboCambio2 == true){
+            combos.ordenar(); 
         }
     }
 
@@ -197,10 +203,11 @@ public class Tetris {
       @error al iniciar, debe comenzar con el espacio 0 de la fila
       */
     public void agregarUsoColoresLinea(int y){
-        System.out.print("arbol antes d emandara reordenar");
         for ( int i = 0; i < 10 ; i++){
-            String color = colorPedazo (y, i);
-            combos.cambiarFrecuencia(color);
+            if (!mapaJuego[y][i].equals("-")){
+                String color = colorPedazo (y, i);
+                 combos.cambiarFrecuencia(color);
+            }
     }  
 
      }
@@ -259,9 +266,10 @@ public class Tetris {
         
     }
 
-
+        /**
+         * Funcion
+         */
          public void Puntos(int[] lineas){
-
             int puntajeTotal = 0;
             int combo = 1;
             String racha = "";
@@ -271,8 +279,10 @@ public class Tetris {
                 agregarUsoColoresLinea(y); //agrega al arbol los usos de linea entera
                 for (int j = 0; j < 10; j++){ // suma los puntajes por cada color en la linea
                     String colorpedazo = colorPedazo(y,j);
-                    int puntosColor = combos.getValorColor(colorpedazo);
-                    puntos += puntosColor;
+                    if (colorpedazo == null){
+                        int puntosColor = combos.getValorColor(colorpedazo);
+                        puntos += puntosColor;
+                    }
                 }
                 coloractual = hallarColorDominante(y);
                 if (racha == coloractual){
