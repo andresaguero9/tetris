@@ -161,7 +161,9 @@ public class Movimientos {
     
     
     
-    // tetris en teoria no permite mover hacia arriba. De todas formas como esta sumandole a la y no va hacia abajo?
+        /**
+     * permite desplazarse hacia arriba con la pieza (no debaria estar es cheat code para los devs)
+     */
     private void moverArriba(){
         if(y1>0 && y2>0 && y3>0 && y4>0){
             mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
@@ -173,7 +175,10 @@ public class Movimientos {
             }
         }
     }
-    
+
+       /**
+     * permite rotar la pieza en el sentido de las manecillas del reloj a menos de que los campos donde quedaria la pieza estan ocupadas
+     */
     private void rotarDerecha(){
         if(piezaElegida!=2){
             if(y2>0 && y2<19 && x2>0 && x2<9){
@@ -212,6 +217,10 @@ public class Movimientos {
         
     }
 
+
+        /**
+     * permite rotar la pieza en sentido contrario a las manecillas del reloj a menos de que los campos donde quedarian la pieza estan ocupados
+     */
     private void rotarIzquierda(){
         if(piezaElegida!=2){
             if(y2>0 && y2<19 && x2>0 && x2<9){
@@ -250,6 +259,11 @@ public class Movimientos {
         
     }
 
+
+
+      /**
+     * parte especifica de rotarDerecha que se encarga del movimiento de los pedazos que no estan en diagonal al centro
+     */
     private void rotarOrillasR(){
         mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
         if(x1==x2 && y1==y2-1){//esta arriba del centro
@@ -282,6 +296,11 @@ public class Movimientos {
         mapaJuego[y1][x1]=pedazos[0]; mapaJuego[y2][x2]=pedazos[1]; mapaJuego[y3][x3]=pedazos[2]; mapaJuego[y4][x4]=pedazos[3];
     }
 
+
+
+      /**
+     * parte especifica de rotarIzquierda que se encarga del movimiento de los pedazos que no estan en diagonal al centro
+     */
     private void rotarOrillasL(){
         mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
         if(x1==x2 && y1==y2-1){//esta arriba del centro
@@ -314,6 +333,11 @@ public class Movimientos {
         mapaJuego[y1][x1]=pedazos[0]; mapaJuego[y2][x2]=pedazos[1]; mapaJuego[y3][x3]=pedazos[2]; mapaJuego[y4][x4]=pedazos[3];
     }
 
+
+
+      /**
+     * parte especifica de rotarDerecha que se encarga del movimiento de los pedazos que estan en diagonal al centro
+     */
     private void rotarEsquinasR(){
         mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
         if(x1==x2-1 && y1==y2-1){//esta arriba y a la izquierda del centro
@@ -345,6 +369,12 @@ public class Movimientos {
         }
         mapaJuego[y1][x1]=pedazos[0]; mapaJuego[y2][x2]=pedazos[1]; mapaJuego[y3][x3]=pedazos[2]; mapaJuego[y4][x4]=pedazos[3];
     }
+
+
+
+       /**
+     * parte especifica de rotarIzquierda que se encarga del movimiento de los pedazos que estan en diagonal al centro
+     */
     private void rotarEsquinasL(){
         mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
         if(x1==x2-1 && y1==y2-1){//esta arriba y a la izquierda del centro
@@ -376,6 +406,14 @@ public class Movimientos {
         }
         mapaJuego[y1][x1]=pedazos[0]; mapaJuego[y2][x2]=pedazos[1]; mapaJuego[y3][x3]=pedazos[2]; mapaJuego[y4][x4]=pedazos[3];
     }
+
+
+       /**
+     * recive las coordenadas de un pedazo y decide donde quedaria el pedazo al rotar hacia la derecha y revisa el espacio para verificar que este vacio
+     * @param x es la coordenada x del pedazo
+     * @param y es la coordenada y del pedazo
+     * @return true si los espacios donde aterrizaran las piezas estan vacias y falso si no
+     */
     private boolean sePuedeRotarR(int x, int y){
         mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
         if(x==x2 && y==y2-1){//esta arriba del centro
@@ -447,6 +485,15 @@ public class Movimientos {
             return false;
         }
     }
+
+
+
+        /**
+     * recive las coordenadas de un pedazo y decide donde quedaria el pedazo el rotar hacia la izquierda y revisa el espacio para verificar que este vacio
+     * @param x es la coordenada x del pedazo
+     * @param y es la coordenada y del pedazo
+     * @return true si los espacios donde aterrizaran las piezas estan vaciaas y falso si no
+     */
     private boolean sePuedeRotarL(int x, int y){
         mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
         if(x==x2 && y==y2-1){//esta arriba del centro
@@ -519,6 +566,17 @@ public class Movimientos {
         }
     }
 
+
+
+
+        /**
+     * caso especial para la pieza I que recive las coordenadas del pedazo 1 y 4 (dos de un solo) y revisa si los espacios donde aterrizarian al rotar hacia la derecha estan vacios
+     * @param x1 es la coordenada x del pedazo 1
+     * @param y1 es la coordenada y del pedazo 1
+     * @param x4 es la coordenada x del pedazo 4
+     * @param y4 es la coordenada y del pedazo 4
+     * @return true si los espacios correspondientes estan vacios y false si no
+     */
     public boolean sePuedeRotarIR(int x1, int y1, int x4, int y4){
         mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
         //Vertical hacia abajo
@@ -558,6 +616,15 @@ public class Movimientos {
        
     }
 
+
+        /**
+     * caso especial para la pieza I que recive las coordenadas del pedazo 1 y 4 (dos de un solo) y revisa si los espacios donde aterrizarian al rotar hacia la izquierda estan vacios
+     * @param x1 es la coordenada x del pedazo 1
+     * @param y1 es la coordenada y del pedazo 1
+     * @param x4 es la coordenada x del pedazo 4
+     * @param y4 es la coordenada y del pedazo 4
+     * @return true si los espacios correspondientes estan vacios y false si no
+     */
     public boolean sePuedeRotarIL(int x1, int y1, int x4, int y4){
         mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
         //Vertical hacia abajo
