@@ -574,7 +574,7 @@ public class Movimientos {
      * @param y4 es la coordenada y del pedazo 4
      * @return true si los espacios correspondientes estan vacios y false si no
      */
-    public boolean sePuedeRotarIR(int x1, int y1, int x4, int y4){
+    private boolean sePuedeRotarIR(int x1, int y1, int x4, int y4){
         mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
         //Vertical hacia abajo
         if(x4==x2 && y4==y2+2 && 
@@ -622,7 +622,7 @@ public class Movimientos {
      * @param y4 es la coordenada y del pedazo 4
      * @return true si los espacios correspondientes estan vacios y false si no
      */
-    public boolean sePuedeRotarIL(int x1, int y1, int x4, int y4){
+    private boolean sePuedeRotarIL(int x1, int y1, int x4, int y4){
         mapaJuego[y1][x1]="-"; mapaJuego[y2][x2]="-"; mapaJuego[y3][x3]="-"; mapaJuego[y4][x4]="-";
         //Vertical hacia abajo
         if(x4==x2 && y4==y2+2 && 
