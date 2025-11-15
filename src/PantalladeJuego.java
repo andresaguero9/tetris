@@ -1,5 +1,10 @@
+/**
+ * Mantiene el control de lo que se le muestra al usuario, es decir el mapa del juego y el puntaje
+ * @author Andres, Bryan, Valeria
+ * @version 1.0
+ */
 public class PantalladeJuego {
-    int puntaje;
+    private int puntaje;
 
 
     public PantalladeJuego(){
@@ -10,7 +15,6 @@ public class PantalladeJuego {
     
     /**
      *  Actualiza el tablero en la terminal
-     * 
      */
     public void imprimirMapaJuego(String[][] mapaJuego){
         System.out.println();
