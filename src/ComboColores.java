@@ -96,7 +96,7 @@ public class ComboColores {
     /**
      * limpia todas las referencias de los nodos color 
      */
-    public void limpiarReferencias( List<Color> lista){
+    private void limpiarReferencias( List<Color> lista){
         for (Color c : lista){
             c.right = null;
             c.left = null;
@@ -139,7 +139,7 @@ public class ComboColores {
      * @param num posicion en la lista de colores
      * @error si corre, pero da malos resultados si no se mete el valor del medio.
      */
-    public void rehacerArbol(List<Color> lista){
+    private void rehacerArbol(List<Color> lista){
         raiz = lista.get((lista.size()/2));
         int num = lista.indexOf(raiz);
         raiz.left = lista.get(num-1);
