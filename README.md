@@ -4,7 +4,7 @@ Andrés, Bryan y Valeria
 
 ## Objetivo y alcance
 
-Crear una versión en java que se pueda jugar en la terminal. El juego, además de las reglas tradicionales, cuenta con nuevas
+Crear una versión en java de tetris que se pueda jugar en la terminal. El juego, además de las reglas tradicionales, cuenta con nuevas
 reglas especiales, relacionados con los colores aleatorios que tiene cada pieza.
 
 ## Cómo compilar y ejecutar
@@ -32,5 +32,6 @@ manera todo lo de puntaje.
 
 ## Limitaciones conocidas y trabajo futuro
 
-Al estar una pieza contra la pared, o no poder rotarse por alguna razón, el código no es capaz de automáticamente mover la pieza
-en la dirección necesaria para realizar la rotación.
+Al estar una pieza contra la pared o otra pieza el código no es capaz de automáticamente mover la pieza
+en la dirección necesaria para realizar la rotación. Se debe presionar enter entre cada movimiento. Además,
+las piezas no bajan automáticamente con el tiempo como en la versión real de tetris.
