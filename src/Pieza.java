@@ -1,16 +1,20 @@
-import java.util.Scanner;
 
+/**
+ * Coloca una pieza random sobre la matriz y genera sus coordenadas correspondientes
+ * @author Andres, Valeria, Bryan
+ * @version 2.0
+ */
 public class Pieza {
 
 
 
-    String[] pedazos;
+    private String[] pedazos;
     private int x1; private int y1;
     private int x2; private int y2;
     private int x3; private int y3;
     private int x4; private int y4;
     private int piezaElegida;
-    String[][] mapaJuego;
+    private String[][] mapaJuego;
 
 
     public Pieza(String[][] mapa){
