@@ -1,3 +1,8 @@
+/**
+ * Maneja el arbol de colores
+ * @author Andres, Bryan, Valeria
+ * @version 2.0
+ */
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -24,7 +29,7 @@ public class ComboColores {
 
 
 
-    Color raiz;
+    private Color raiz;
     public ComboColores(){
         raiz = new Color("Rojo");
         raiz.left = new Color("Verde");
@@ -34,14 +39,6 @@ public class ComboColores {
     }
 
 
-    public void temporal(){
-        System.out.print(buscarColor(raiz, "Rojo").nombre);
-        System.out.print(buscarColor(raiz, "Verde").nombre);
-        System.out.print(buscarColor(raiz, "Azul").nombre);
-        System.out.print(buscarColor(raiz, "Amarillo").nombre);
-        System.out.print(buscarColor(raiz, "Morado").nombre);
-
-    }
 
     /**
      * Busca en el arbol un color especifico
@@ -68,10 +65,10 @@ public class ComboColores {
 
 
 
-/**  Funcion que paso a paso reacomoda el arbol.
- * @param lista lista normal donde se agregaran los elementos 
- * @param mitad posicion del valor mas aproximado a la mitad de la lista 
- */
+    /**  Funcion que paso a paso reacomoda el arbol.
+     * @param lista lista normal donde se agregaran los elementos 
+     * @param mitad posicion del valor mas aproximado a la mitad de la lista 
+     */
       public void ordenar(){
         System.out.print("\npre cambio\n");
 
@@ -107,7 +104,7 @@ public class ComboColores {
     }
 
 
-       /**
+    /**
      * Crea lista de los nodos del arbol Colores. Pre Order
      * @param listaOrdenacion lista donde se copiaran los elementos
      */
@@ -117,7 +114,11 @@ public class ComboColores {
         return listaOrdenacion;
     }
 
-
+    /**
+     * coloca el arbol en una lista leyendolo in orden
+     * @param color inicialmente se le envia la raiz
+     * @param listaOrdenacion lista para colocar los elementos
+     */
     private void inOrderCopia(Color color, List<Color> listaOrdenacion){
         if ( color != null){
             if (color.left != null){
@@ -149,28 +150,16 @@ public class ComboColores {
 
 
 
-
-    public void Imprimir(Color color){
-        System.out.print(color.nombre);
-        if (color.left != null){
-            Imprimir(color.left);
-        }if (color.right != null){
-            Imprimir(color.right);
-        }else{
-            return;
-        }
-    }
-
     
  
     
     
-/**
- * //cada vez que se rompe un cuadrito de suma a ese color 
- * @param sumado color al que se le sumara el uso
- * @param nombre color usado durante el combo
- * @raiz nodo central del arbol de Colores 
- */
+    /**
+     * //cada vez que se rompe un cuadrito de suma a ese color 
+     * @param sumado color al que se le sumara el uso
+     * @param nombre color usado durante el combo
+     * @raiz nodo central del arbol de Colores 
+     */
     public void cambiarFrecuencia(String nombre){
         Color color = buscarColor(raiz, nombre);
         color.combo += 1;
@@ -184,9 +173,9 @@ public class ComboColores {
     }
 
 
-public Color getRaiz(){
-    return raiz;
-}
+    public Color getRaiz(){
+        return raiz;
+    }
 
 }
 
