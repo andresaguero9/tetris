@@ -20,8 +20,8 @@ public class Pieza {
     public Pieza(String[][] mapa){
             mapaJuego = mapa;
             pedazos = new String[4];
-            piezaElegida= (int) (Math.random()*3);
-            //piezaElegida=2; //para pruebas
+            piezaElegida= (int) (Math.random()*7);
+            piezaElegida=2; //para pruebas
             agregarPieza(piezaElegida);
     }
 

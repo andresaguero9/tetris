@@ -6,7 +6,6 @@ public class Tetris {
     private String[][] mapaJuego;
     private boolean vivo;
     private boolean ganar;
-    private int puntajeMaximo;
     PantalladeJuego screen;
     ComboColores combos;
  
@@ -18,7 +17,6 @@ public class Tetris {
         llenarMapaJuego();
         vivo=true;
         ganar = false;
-        puntajeMaximo = 100;
 
         while(vivo == true && ganar == false){ 
             Pieza piz = new Pieza(mapaJuego);
@@ -34,14 +32,11 @@ public class Tetris {
             mapaJuego = grav.getPostmapa();
             screen.imprimirMapaJuego(mapaJuego);
             vivo = !looseGame();
-            ganar = chequeoPuntaje();
         }
 
 
         if (!vivo){
             System.out.print("Ha perdido.");
-        }else{
-            System.out.print("Puntaje maximo obtenido. Ha ganado.");
         }
 
       
@@ -65,13 +60,7 @@ public class Tetris {
     }
 
 
-    public boolean chequeoPuntaje(){
-        if (screen.getPuntaje() >= puntajeMaximo){
-            return true;
-        }else{
-            return false;
-        }
-    }
+
 
 
 

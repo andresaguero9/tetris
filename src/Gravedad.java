@@ -47,8 +47,14 @@ public class Gravedad {
             //Se acabo la busqueda pq ya no tiene linea superior
         }else{
             if(lineaVacia(lineaDondeSeEmpieza-1,0)==false){
-                for(int i=lineaDondeSeEmpieza;i>0;i--){
-                    mapaJuego[i]=mapaJuego[i-1];
+                for(int i = lineaDondeSeEmpieza; i > 0; i--){
+                    for(int j = 0; j < mapaJuego[i].length; j++){
+                        mapaJuego[i][j] = mapaJuego[i-1][j];
+                    }
+                }
+                
+                for(int j = 0; j < mapaJuego[0].length; j++){
+                    mapaJuego[0][j] = "-";
                 }
             }else{
                 bajarLineas(lineaDondeSeEmpieza-1);
