@@ -25,4 +25,11 @@ public class PantalladeJuego {
     public void setPuntaje( int newPoints){
         puntaje += newPoints;
     }
+   
+    public int getPuntaje(){
+        return puntaje;
+    }
+
+
+
 }

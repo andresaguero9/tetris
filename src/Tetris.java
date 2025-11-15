@@ -1,20 +1,26 @@
 /**
  * Clase de manejo del juego
  * @author Andres, Bryan, Valeria
- * @version 2.0 
- */
+ * @version 2.0 */
 public class Tetris {
     private String[][] mapaJuego;
     private boolean vivo;
-    private PantalladeJuego screen;
-    private ComboColores combos;
+    private boolean ganar;
+    private int puntajeMaximo;
+    PantalladeJuego screen;
+    ComboColores combos;
+ 
+
     public Tetris(){
         screen = new PantalladeJuego();
         combos = new ComboColores();
         mapaJuego = new String[20][10];
         llenarMapaJuego();
         vivo=true;
-        while(vivo){ 
+        ganar = false;
+        puntajeMaximo = 100;
+
+        while(vivo == true || ganar == false){ 
             Pieza piz = new Pieza(mapaJuego);
             mapaJuego = piz.getPiezainMapa();  //version mapa ya con pieza
             screen.imprimirMapaJuego(mapaJuego);
@@ -22,19 +28,30 @@ public class Tetris {
             mapaJuego = mov.getPostmapa();
             piz = null;
             mov = null;
+            combos.temporal();
             ChequeoMatrizLineaLlena();
             Gravedad grav = new Gravedad(mapaJuego);
             mapaJuego = grav.getPostmapa();
             screen.imprimirMapaJuego(mapaJuego);
+            vivo = !looseGame();
+            ganar = chequeoPuntaje();
         }
         if (!vivo){
-            System.out.print("LOSS");
+            System.out.print("Ha perdido.");
+        }else{
+            System.out.print("Puntaje maximo obtenido. Ha ganado.");
         }
     }
 
-    /**
-     *  Limpia completamente el tablero de piezas, lo llena de "-" que son espacios vacios
-     */
+
+
+
+
+
+   
+   /**
+    *  Limpia completamente el tablero de piezas
+    */
     private void llenarMapaJuego(){
         for(int i=0; i<20; i++){
             for(int j=0; j<10; j++){
@@ -43,19 +60,54 @@ public class Tetris {
         }
     }
 
+
+    public boolean chequeoPuntaje(){
+        if (screen.getPuntaje() >= puntajeMaximo){
+            return true;
+        }else{
+            return false;
+        }
+    }
+
+
+
+
     /**
-     * revisa si la fila de arriba esta vacia o no
-     * @return booleano que indica si hay algo en la fila de arriba
+     * chequea si las piezas han tocado el limite superior
+     * @param collusion dice si existe una colision entre el techo y la montana de piezas
+     * @chequeo verifica si una columan en especifico esta llena
+     * @return booleano de si toco techo de matriz
      */
     public boolean looseGame(){ /// que no pare al generar nueva pieza 
         boolean collusion = false;
         for (int i = 0; i < 10 ; i++){
-            if (mapaJuego[0][i] != "-"){
-                collusion = false;
+            boolean chequeo = chequeoColumnas(0,i);
+            if (chequeo == true){
+                collusion = true;
             }
         }
         return collusion;  
     }
+
+
+    /**
+     * Chequea si una columna en especifico esta llena
+     * @return true si esta llena
+     * @error columna y debe siempre comenzar con un 0 introducido.
+     */
+    public boolean chequeoColumnas(int y, int x){
+        if (y == 19){
+            return true;
+        } else if (mapaJuego[y+1][x] != "-" && y+1 < 20){
+            return chequeoColumnas(y+1, x);
+        }else{
+            return false;
+        }
+    }
+    
+
+
+
 
     /**
      * Chequea una linea entera especifica iniciando en la izquierda
@@ -73,16 +125,21 @@ public class Tetris {
         }
     }
     
-    /**
-     * Asigna los puntos correspondientes por cada linea que se rompio (las lineas que se rompieron de forma tradicionas, es decir al llenar la fila). Ademas, revisa todas las lineas del tablero
-     */
-    public void ChequeoMatrizLineaLlena(){
+
+
+     public void ChequeoMatrizLineaLlena(){
+        boolean huboCambio = false;
         for (int i = 19; i > 0; i--){ //cada fila
             if (chequeoLineaRomper(i,0)){//suma puntos y rompe fila si es verdad
                 int[] lineas = new int[1];
                 lineas[0] = i;
                 Puntos(lineas);
+                huboCambio = true;
             }
+        }
+        if (huboCambio == true){
+            combos.ordenar();{
+        }
         }
     }
   
@@ -104,11 +161,12 @@ public class Tetris {
      * @error al iniciar, debe comenzar con el espacio 0 de la fila
      */
     public void agregarUsoColoresLinea(int y){
+        System.out.print("arbol antes d emandara reordenar");
+        combos.Imprimir(combos.getRaiz());
         for ( int i = 0; i < 10 ; i++){
             String color = colorPedazo (y, i);
             combos.cambiarFrecuencia(color);
-        }
-    }
+    }  
 
     /**
      * chequea color del pedazo y lo devuleve
@@ -164,22 +222,29 @@ public class Tetris {
         
     }
 
-    /**
-     * Recive las lineas que se rompieron y asigna los puntos correspondientes y asigna los valores correspoondientes de combo
-     * @param lineas
-     */
-    public void Puntos(int[] lineas){
-        int puntajeTotal = 0;
-        int combo = 1;
-        String racha = "";
-        String coloractual;
-        for (int y : lineas){
-            int puntos = 0;
-            agregarUsoColoresLinea(y); //agrega al arbol los usos de linea entera
-            for (int j = 0; j < 10; j++){ // suma los puntajes por cada color en la linea
-                String colorpedazo = colorPedazo(y,j);
-                int puntosColor = combos.getValorColor(colorpedazo);
-                puntos += puntosColor;
+
+         public void Puntos(int[] lineas){
+
+            int puntajeTotal = 0;
+            int combo = 1;
+            String racha = "";
+            String coloractual;
+            for (int y : lineas){
+                int puntos = 0;
+                agregarUsoColoresLinea(y); //agrega al arbol los usos de linea entera
+                for (int j = 0; j < 10; j++){ // suma los puntajes por cada color en la linea
+                    String colorpedazo = colorPedazo(y,j);
+                    int puntosColor = combos.getValorColor(colorpedazo);
+                    puntos += puntosColor;
+                }
+                coloractual = hallarColorDominante(y);
+                if (racha == coloractual){
+                    combo++;
+                }else{
+                    racha = coloractual;
+                    combo = 1;
+                }
+                puntajeTotal += puntos;
             }
             coloractual = hallarColorDominante(y);
             if (racha == coloractual){
