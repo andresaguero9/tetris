@@ -28,6 +28,9 @@ public class PantalladeJuego {
         puntaje += newPoints;
     }
    
+    public int getPuntaje(){
+        return puntaje;
+    }
 
 
 

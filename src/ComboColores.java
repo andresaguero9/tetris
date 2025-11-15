@@ -22,17 +22,26 @@ public class ComboColores {
         }
     }
 
-    Color raiz;
 
+
+    Color raiz;
     public ComboColores(){
         raiz = new Color("Rojo");
         raiz.left = new Color("Verde");
         raiz.right = new Color ("Azul");
         raiz.left.left = new Color ("Amarillo");
-        raiz.left.right = new Color ("Morado");
+        raiz.right.right = new Color ("Morado");
     }
 
 
+    public void temporal(){
+        System.out.print(buscarColor(raiz, "Rojo").nombre);
+        System.out.print(buscarColor(raiz, "Verde").nombre);
+        System.out.print(buscarColor(raiz, "Azul").nombre);
+        System.out.print(buscarColor(raiz, "Amarillo").nombre);
+        System.out.print(buscarColor(raiz, "Morado").nombre);
+
+    }
 
     /**
      * Busca en el arbol un color especifico
@@ -65,7 +74,6 @@ public class ComboColores {
  */
       public void ordenar(){
         System.out.print("\npre cambio\n");
-        Imprimir(raiz);
 
         List<Color> lista = hacerLista(raiz);
         //bubble sort
@@ -77,10 +85,25 @@ public class ComboColores {
                 }     
             }
         }
-        raiz = lista.get((lista.size()/2));
-        rehacerArbol( raiz, lista); //rehace arbol a partir de la lista 
-        System.out.print("\npost cambio\n");
-        Imprimir(raiz);
+        if (lista.size() == 0){
+            System.out.println("lista esta vacia");
+        }
+        limpiarReferencias(lista);
+        rehacerArbol(lista);
+        }
+    
+
+
+
+
+    /**
+     * limpia todas las referencias de los nodos color 
+     */
+    public void limpiarReferencias( List<Color> lista){
+        for (Color c : lista){
+            c.right = null;
+            c.left = null;
+        }
     }
 
 
@@ -112,45 +135,52 @@ public class ComboColores {
      *  rehace el arbol a partir de un dato ingresado como centro
      * @param raiz cabeza/inicio del arbol. Valor del medio
      * @param lista lista ya ordenada de los colores segun su nivel de uso
-     * @param place posicion en la lista de colores
+     * @param num posicion en la lista de colores
      * @error si corre, pero da malos resultados si no se mete el valor del medio.
      */
-    public void rehacerArbol(Color parent,List<Color> lista){ //preOrder
-            parent.left = lista.get(lista.indexOf(parent)-1);
-            List<Color> sublistLeft = lista.subList(0, lista.indexOf(parent.left));
-            if (lista.indexOf(parent.left) != 0){
-                if (lista.indexOf(parent.left) == 1){
-                    parent.left.left = lista.get(0);
-                    Color fin = parent.left.left;
-                    fin.left = null;
-                    fin.right = null;
-                }else{
-                    parent.left.left = sublistLeft.get((sublistLeft.size()/2));
-                    rehacerArbol(parent.left.left , sublistLeft);
-                }    
+    public void rehacerArbol(List<Color> lista){
+        raiz = lista.get((lista.size()/2));
+        int num = lista.indexOf(raiz);
+        raiz.left = lista.get(num-1);
+        raiz.right = lista.get(num+1);
+        raiz.left.left = lista.get(num-2);
+        raiz.right.right = lista.get(num+2);
+    }
+
+
+
+    public void rehacerArbol1(Color parent,List<Color> lista){ //preOrder
+        if (lista.indexOf(parent)<=2 ){
+            parent.left = lista.get(lista.indexOf(parent)-1); //solo hay un elemento
+            if (lista.indexOf(parent) > 1){
+                rehacerArbol1(parent.left, lista);
+            } 
+        }else if (lista.indexOf(parent)<= 2){
+             parent.right = lista.get(lista.indexOf(parent)+1);
+            if (lista.indexOf(parent) < lista.size()-2){     
+                rehacerArbol1( parent.right, lista);
             }
-            parent.right = lista.get(lista.indexOf(parent)+1);
-            List<Color> sublistRight = lista.subList(lista.indexOf(parent.right)+1, lista.size());  
-            if (lista.indexOf(parent.right) != lista.size()-1){
-                if (lista.indexOf(parent.right) == lista.size()-2){
-                    parent.right.right = lista.get(lista.size()-1);
-                    Color finn = parent.right.right;
-                    finn.left = null;
-                    finn.right = null;
-                }else{
-                    parent.right.right = sublistRight.get((sublistRight.size()/2));
-                    rehacerArbol( parent.right.right, sublistRight);
-                }
-            }
+        }        
      }
-;
+
+     public void rehacerArbol2(Color coso, Color temp){
+            if (coso.combo > temp.combo && temp.right != null){
+                rehacerArbol2(coso, temp.right);
+            }else if (coso.combo > temp.combo && temp.right == null){
+                temp.right = coso;
+            }else if (coso.combo < temp.combo && temp.left != null){
+                rehacerArbol2(coso, temp.left);
+            }else if (coso.combo < temp.combo && temp.left == null){
+                temp.left = coso;
+            }
+    }
 
 
     public void Imprimir(Color color){
         System.out.print(color.nombre);
         if (color.left != null){
             Imprimir(color.left);
-        }else if (color.right != null){
+        }if (color.right != null){
             Imprimir(color.right);
         }else{
             return;
@@ -180,9 +210,11 @@ public class ComboColores {
     }
 
 
-
+public Color getRaiz(){
+    return raiz;
 }
 
+}
 
 
 

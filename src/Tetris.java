@@ -5,6 +5,8 @@
 public class Tetris {
     private String[][] mapaJuego;
     private boolean vivo;
+    private boolean ganar;
+    private int puntajeMaximo;
     PantalladeJuego screen;
     ComboColores combos;
  
@@ -15,7 +17,10 @@ public class Tetris {
         mapaJuego = new String[20][10];
         llenarMapaJuego();
         vivo=true;
-        while(vivo){ 
+        ganar = false;
+        puntajeMaximo = 100;
+
+        while(vivo == true || ganar == false){ 
             Pieza piz = new Pieza(mapaJuego);
             mapaJuego = piz.getPiezainMapa();  //version mapa ya con pieza
             screen.imprimirMapaJuego(mapaJuego);
@@ -23,19 +28,28 @@ public class Tetris {
             mapaJuego = mov.getPostmapa();
             piz = null;
             mov = null;
+            combos.temporal();
             ChequeoMatrizLineaLlena();
             Gravedad grav = new Gravedad(mapaJuego);
             mapaJuego = grav.getPostmapa();
             screen.imprimirMapaJuego(mapaJuego);
+            vivo = !looseGame();
+            ganar = chequeoPuntaje();
         }
 
 
         if (!vivo){
-            System.out.print("LOSS");
+            System.out.print("Ha perdido.");
+        }else{
+            System.out.print("Puntaje maximo obtenido. Ha ganado.");
         }
 
       
     }
+
+
+
+
 
 
    
@@ -51,50 +65,50 @@ public class Tetris {
     }
 
 
+    public boolean chequeoPuntaje(){
+        if (screen.getPuntaje() >= puntajeMaximo){
+            return true;
+        }else{
+            return false;
+        }
+    }
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-   
-
-
-    //FALTA
     /**
      * chequea si las piezas han tocado el limite superior
-     * @return booleano de si toco techo de matrizF
+     * @param collusion dice si existe una colision entre el techo y la montana de piezas
+     * @chequeo verifica si una columan en especifico esta llena
+     * @return booleano de si toco techo de matriz
      */
 
     public boolean looseGame(){ /// que no pare al generar nueva pieza 
         boolean collusion = false;
         for (int i = 0; i < 10 ; i++){
-            if (mapaJuego[0][i] != "-"){
-                collusion = false;
+            boolean chequeo = chequeoColumnas(0,i);
+            if (chequeo == true){
+                collusion = true;
             }
         }
         return collusion;  
     }
 
+
+    /**
+     * Chequea si una columna en especifico esta llena
+     * @return true si esta llena
+     * @error columna y debe siempre comenzar con un 0 introducido.
+     */
+    public boolean chequeoColumnas(int y, int x){
+        if (y == 19){
+            return true;
+        } else if (mapaJuego[y+1][x] != "-" && y+1 < 20){
+            return chequeoColumnas(y+1, x);
+        }else{
+            return false;
+        }
+    }
     
 
 
@@ -119,12 +133,18 @@ public class Tetris {
 
 
      public void ChequeoMatrizLineaLlena(){
+        boolean huboCambio = false;
         for (int i = 19; i > 0; i--){ //cada fila
             if (chequeoLineaRomper(i,0)){//suma puntos y rompe fila si es verdad
                 int[] lineas = new int[1];
                 lineas[0] = i;
                 Puntos(lineas);
+                huboCambio = true;
             }
+        }
+        if (huboCambio == true){
+            combos.ordenar();{
+        }
         }
     }
 
@@ -154,6 +174,8 @@ public class Tetris {
       @error al iniciar, debe comenzar con el espacio 0 de la fila
       */
     public void agregarUsoColoresLinea(int y){
+        System.out.print("arbol antes d emandara reordenar");
+        combos.Imprimir(combos.getRaiz());
         for ( int i = 0; i < 10 ; i++){
             String color = colorPedazo (y, i);
             combos.cambiarFrecuencia(color);
@@ -217,6 +239,7 @@ public class Tetris {
 
 
          public void Puntos(int[] lineas){
+
             int puntajeTotal = 0;
             int combo = 1;
             String racha = "";
@@ -240,7 +263,6 @@ public class Tetris {
             }
                 screen.setPuntaje(puntajeTotal*combo);
                 limpiarLineas(lineas);
-                combos.ordenar();
             }
 
 
