@@ -25,8 +25,7 @@ public class Tetris {
             Movimientos mov = new Movimientos(piz,mapaJuego, screen);
             mapaJuego = mov.getPostmapa();
             piz = null;
-            mov = null;
-            combos.temporal();
+            mov = null;;
             ChequeoMatrizLineaLlena();
             Gravedad grav = new Gravedad(mapaJuego);
             mapaJuego = grav.getPostmapa();
@@ -107,6 +106,32 @@ public class Tetris {
 
 
 
+    public boolean ColoresColumna(int x){
+        String colorRacha = "";
+        int[] listaCombo = new int[4];
+        int contador = 0;
+        boolean chequeo = false;
+        for (int i = 19 ; i >= 0; i --){
+            String colorActual = colorPedazo(i,x);
+            if (colorRacha.equals(colorActual)){
+                listaCombo[contador] = i;
+                contador++;
+                if (contador == 3){
+                    System.out.println(" encontro");
+                    chequeo = true;
+                    break;
+                }
+            }else{
+                System.out.println("reiniciar");
+                colorRacha = colorActual;
+                listaCombo = null;
+                listaCombo = new int[4];
+                contador = 0;
+            }
+        }
+        return chequeo;
+    }
+
 
     /**
      * Chequea una linea entera especifica iniciando en la izquierda
@@ -129,18 +154,22 @@ public class Tetris {
      public void ChequeoMatrizLineaLlena(){
         boolean huboCambio = false;
         for (int i = 19; i > 0; i--){ //cada fila
-            if (chequeoLineaRomper(i,0)){//suma puntos y rompe fila si es verdad
+            if (chequeoLineaRomper(i,0)){ //suma puntos y rompe fila si es verdad
                 int[] lineas = new int[1];
                 lineas[0] = i;
                 Puntos(lineas);
                 huboCambio = true;
             }
         }
-        if (huboCambio == true){
-            combos.ordenar();{
+        for (int i = 0; i < mapaJuego[0].length ; i++){
+            ColoresColumna(i);
         }
+        
+        if (huboCambio == true){
+                 combos.ordenar();
         }
     }
+
 
 
 
