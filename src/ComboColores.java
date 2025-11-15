@@ -1,11 +1,11 @@
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Collections;
 /**
  * Maneja el arbol de colores
  * @author Andres, Bryan, Valeria
  * @version 2.0
  */
-import java.util.List;
-import java.util.ArrayList;
-import java.util.Collections;
 public class ComboColores {
     private class Color{
         public int combo;

@@ -1,10 +1,10 @@
+import java.util.Scanner;
+
 /**
  * Se encarga de hacer que las piezas se muevan para abajo, la izquierda, la derecha y roten tanto para la derecha como para la izquierda
  * @author Andres, Bryan, Valeria
  * @version 2.0
  */
-
-import java.util.Scanner;
 public class Movimientos {
     private Scanner input;
     private int y1;
