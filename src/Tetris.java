@@ -240,29 +240,29 @@ public class Tetris {
      */
     public String hallarColorDominante(int y){
         int rojo = 0; int azul = 0; int amarillo = 0; int morado = 0; int verde = 0;
-        int [] listaColores =  { amarillo, azul,  morado, rojo, verde};
-        String[] listaColoresNombres = {"Amarillo", "Azul","Morado", "Rojo", "Verde"};
-        int dominante = -1;
-        for (int i = 0; i < 10; i++){ 
+        for (int i = 0; i < 10; i++){
             String color = colorPedazo(y,i);
-            if ( color == "Amarillo"){
+            if ("Amarillo".equals(color)){
                 amarillo++;
-            }else if (color == "Azul"){
+            }else if ("Azul".equals(color)){
                 azul++;
-            }else if ( color == "Morado"){
+            }else if ("Morado".equals(color)){
                 morado++;
-            }else if (color == "Rojo"){
+            }else if ("Rojo".equals(color)){
                 rojo++;
-            }else if (color == "Verde"){
+            }else if ("Verde".equals(color)){
                 verde++;
             }
         }
-        for (int j = 0; j < 5; j++){
-            if (listaColores[j] >= dominante ){
+        int [] listaColores =  { amarillo, azul,  morado, rojo, verde};
+        String[] listaColoresNombres = {"Amarillo", "Azul","Morado", "Rojo", "Verde"};
+        int dominante = 0;
+        for (int j = 1; j < listaColores.length; j++){
+            if (listaColores[j] > listaColores[dominante]){
                 dominante = j;
             }
         }
-       return listaColoresNombres[dominante];
+        return listaColoresNombres[dominante];
         
     }
 
@@ -279,13 +279,13 @@ public class Tetris {
                 agregarUsoColoresLinea(y); //agrega al arbol los usos de linea entera
                 for (int j = 0; j < 10; j++){ // suma los puntajes por cada color en la linea
                     String colorpedazo = colorPedazo(y,j);
-                    if (colorpedazo == null){
-                        int puntosColor = combos.getValorColor(colorpedazo);
-                        puntos += puntosColor;
-                    }
+                        if (colorpedazo != null && !colorpedazo.equals("")){
+                            int puntosColor = combos.getValorColor(colorpedazo);
+                            puntos += puntosColor;
+                        }
                 }
                 coloractual = hallarColorDominante(y);
-                if (racha == coloractual){
+                    if (racha.equals(coloractual)){
                     combo++;
                 }else{
                     racha = coloractual;
