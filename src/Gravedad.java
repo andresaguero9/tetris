@@ -8,10 +8,10 @@ public class Gravedad {
     private int lineaVaciaEncontrada;
     public Gravedad(String[][] mapaRecivido){
         mapaJuego=mapaRecivido;
-        lineaVaciaEncontrada=encontrarLineaVacia(19);
-        if(lineaVaciaEncontrada>0){
-            while(todasLasLineasDeArribaVacias(lineaVaciaEncontrada)==false){
-                while(lineaVacia(lineaVaciaEncontrada,0)==true){
+        lineaVaciaEncontrada=encontrarLineaVacia(19);//busca primera linea vacia de abajo para arriba
+        if(lineaVaciaEncontrada>0){//se asegura de que no sea la ultima
+            while(todasLasLineasDeArribaVacias(lineaVaciaEncontrada)==false){//mientras haya algo que pueda caer
+                while(lineaVacia(lineaVaciaEncontrada,0)==true){//se trae para abajo hasta que llene la primera linea vacia que se encontro
                     bajarLineas(lineaVaciaEncontrada);
                 }
                 lineaVaciaEncontrada=encontrarLineaVacia(19);
