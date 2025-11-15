@@ -132,7 +132,7 @@ public class ComboColores {
 
 
     /**
-     * rehace el arbol a partir de un dato ingresado como centro
+     *  rehace el arbol a partir de un dato ingresado como centro
      * @param raiz cabeza/inicio del arbol. Valor del medio
      * @param lista lista ya ordenada de los colores segun su nivel de uso
      * @param num posicion en la lista de colores
@@ -148,32 +148,6 @@ public class ComboColores {
     }
 
 
-
-    public void rehacerArbol1(Color parent,List<Color> lista){ //preOrder
-        if (lista.indexOf(parent)<=2 ){
-            parent.left = lista.get(lista.indexOf(parent)-1); //solo hay un elemento
-            if (lista.indexOf(parent) > 1){
-                rehacerArbol1(parent.left, lista);
-            } 
-        }else if (lista.indexOf(parent)<= 2){
-             parent.right = lista.get(lista.indexOf(parent)+1);
-            if (lista.indexOf(parent) < lista.size()-2){     
-                rehacerArbol1( parent.right, lista);
-            }
-        }        
-     }
-
-     public void rehacerArbol2(Color coso, Color temp){
-            if (coso.combo > temp.combo && temp.right != null){
-                rehacerArbol2(coso, temp.right);
-            }else if (coso.combo > temp.combo && temp.right == null){
-                temp.right = coso;
-            }else if (coso.combo < temp.combo && temp.left != null){
-                rehacerArbol2(coso, temp.left);
-            }else if (coso.combo < temp.combo && temp.left == null){
-                temp.left = coso;
-            }
-    }
 
 
     public void Imprimir(Color color){
@@ -202,9 +176,11 @@ public class ComboColores {
         color.combo += 1;
     }
 
+
     public int  getValorColor(String nombre){
         Color color = buscarColor(raiz, nombre);
         return color.combo;
+
     }
 
 

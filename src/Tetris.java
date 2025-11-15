@@ -36,11 +36,15 @@ public class Tetris {
             vivo = !looseGame();
             ganar = chequeoPuntaje();
         }
+
+
         if (!vivo){
             System.out.print("Ha perdido.");
         }else{
             System.out.print("Puntaje maximo obtenido. Ha ganado.");
         }
+
+      
     }
 
 
@@ -78,6 +82,7 @@ public class Tetris {
      * @chequeo verifica si una columan en especifico esta llena
      * @return booleano de si toco techo de matriz
      */
+
     public boolean looseGame(){ /// que no pare al generar nueva pieza 
         boolean collusion = false;
         for (int i = 0; i < 10 ; i++){
@@ -112,7 +117,7 @@ public class Tetris {
     /**
      * Chequea una linea entera especifica iniciando en la izquierda
      * @return booleano que te dice si esta full llena la linea
-     * @throws <Error> no funciona como se espera si no se empieza desde la posicion mas a la izquierda de la fila
+     * @error no funciona bien si no comienza en la izquierda maxima
      */
     public boolean chequeoLineaRomper(int y, int x){
         if ( x+1  >= 10){
@@ -123,7 +128,7 @@ public class Tetris {
         }else{
             return false;
         }
-    }
+     }
     
 
 
@@ -142,11 +147,16 @@ public class Tetris {
         }
         }
     }
+
+
+
+
   
-    /**
-     * borra una linea completa especifica, o varias
-     * @param lineas lista que contiene las referencias(los numeros que represesentan) de todas las lineas que deben ser borradas
-     */ 
+/**
+ * especificamente borra una linea completa
+ * ex: [1,2] borra todos los espacios de las filas 1 y 2 de la matriz
+ *
+ */ 
      public void limpiarLineas(int[] lineas){ 
         for ( int x : lineas ){
             for (int i = 0; i < mapaJuego[x].length; i++){
@@ -155,11 +165,14 @@ public class Tetris {
         }
     }
     
-    /**
-     * Va elemento por elemento en una fila llena agregando el uso del color al arbol
-     * @param color color de ese elemento de linea en especifico
-     * @error al iniciar, debe comenzar con el espacio 0 de la fila
-     */
+    
+
+
+     /**
+      * Va elemento por elemento en una fila llena agregando el uso del color al arbol
+      @param color color de ese elemento de linea en especifico
+      @error al iniciar, debe comenzar con el espacio 0 de la fila
+      */
     public void agregarUsoColoresLinea(int y){
         System.out.print("arbol antes d emandara reordenar");
         combos.Imprimir(combos.getRaiz());
@@ -168,10 +181,12 @@ public class Tetris {
             combos.cambiarFrecuencia(color);
     }  
 
-    /**
-     * chequea color del pedazo y lo devuleve
-     * @return color del pedazo en formato String
-     */
+     }
+
+     /**
+      * chequea color del pedazo y lo devuleve
+      * @return color del pedazo en formato String
+      */
     public String colorPedazo(int y, int x){
           String color = "";
         if (mapaJuego[y][x].contains(Extras.Amarillo)){
@@ -246,18 +261,20 @@ public class Tetris {
                 }
                 puntajeTotal += puntos;
             }
-            coloractual = hallarColorDominante(y);
-            if (racha == coloractual){
-                combo++;
-            }else{
-                racha = coloractual;
-                combo = 1;
+                screen.setPuntaje(puntajeTotal*combo);
+                limpiarLineas(lineas);
             }
-            puntajeTotal += puntos;
-        }
-        screen.setPuntaje(puntajeTotal*combo);
-        limpiarLineas(lineas);
-    }
+
+
+
+        
+
+
+
+
+
+
+
 }
 
 
