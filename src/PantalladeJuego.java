@@ -8,7 +8,7 @@ public class PantalladeJuego {
 
 
     public PantalladeJuego(){
-        int puntaje = 0;
+        puntaje = 0;
     }
     
 
