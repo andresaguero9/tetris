@@ -7,18 +7,18 @@
 import java.util.Scanner;
 public class Movimientos {
     private Scanner input;
-    int y1;
-    int y2;
-    int y3;
-    int y4;
-    int x1;
-    int x2;
-    int x3;
-    int x4;
-    String[][] mapaJuego;
-    int piezaElegida;
-    String[] pedazos;
-    PantalladeJuego screen;
+    private int y1;
+    private int y2;
+    private int y3;
+    private int y4;
+    private int x1;
+    private int x2;
+    private int x3;
+    private int x4;
+    private String[][] mapaJuego;
+    private int piezaElegida;
+    private String[] pedazos;
+    private PantalladeJuego screen;
 
     public Movimientos( Pieza piz,String[][] mapa, PantalladeJuego pantalla){
         mapaJuego= mapa;
@@ -107,7 +107,6 @@ public class Movimientos {
     
     /**
      * permite desplazarse hacia abajo con la pieza a menos que algun espacio abajo no este libre
-     * 
      */
     private void moverAbajo(){
         if(y1<19 && y2<19 && y3<19 && y4<19){
@@ -126,7 +125,6 @@ public class Movimientos {
     
     /**
      * permite desplazarse hacia la derecha con la pieza a menos que algun espacio de los 4 no este disponible
-     * 
      */
     private void moverDerecha(){
         if(x1<9 && x2<9 && x3<9 && x4<9){
@@ -143,9 +141,8 @@ public class Movimientos {
 
 
 
-      /**
+    /**
      * permite desplazarse hacia la izquierda  con la pieza a menos que algun espacio de los no este libre
-     * 
      */
     private void moverIzquierda(){
         if(x1>0 && x2>0 && x3>0 && x4>0){
@@ -161,7 +158,7 @@ public class Movimientos {
     
     
     
-        /**
+    /**
      * permite desplazarse hacia arriba con la pieza (no debaria estar es cheat code para los devs)
      */
     private void moverArriba(){
@@ -176,7 +173,7 @@ public class Movimientos {
         }
     }
 
-       /**
+    /**
      * permite rotar la pieza en el sentido de las manecillas del reloj a menos de que los campos donde quedaria la pieza estan ocupadas
      */
     private void rotarDerecha(){
@@ -218,7 +215,7 @@ public class Movimientos {
     }
 
 
-        /**
+    /**
      * permite rotar la pieza en sentido contrario a las manecillas del reloj a menos de que los campos donde quedarian la pieza estan ocupados
      */
     private void rotarIzquierda(){
@@ -261,7 +258,7 @@ public class Movimientos {
 
 
 
-      /**
+    /**
      * parte especifica de rotarDerecha que se encarga del movimiento de los pedazos que no estan en diagonal al centro
      */
     private void rotarOrillasR(){
@@ -298,7 +295,7 @@ public class Movimientos {
 
 
 
-      /**
+    /**
      * parte especifica de rotarIzquierda que se encarga del movimiento de los pedazos que no estan en diagonal al centro
      */
     private void rotarOrillasL(){
@@ -335,7 +332,7 @@ public class Movimientos {
 
 
 
-      /**
+    /**
      * parte especifica de rotarDerecha que se encarga del movimiento de los pedazos que estan en diagonal al centro
      */
     private void rotarEsquinasR(){
@@ -372,7 +369,7 @@ public class Movimientos {
 
 
 
-       /**
+    /**
      * parte especifica de rotarIzquierda que se encarga del movimiento de los pedazos que estan en diagonal al centro
      */
     private void rotarEsquinasL(){
@@ -408,7 +405,7 @@ public class Movimientos {
     }
 
 
-       /**
+    /**
      * recive las coordenadas de un pedazo y decide donde quedaria el pedazo al rotar hacia la derecha y revisa el espacio para verificar que este vacio
      * @param x es la coordenada x del pedazo
      * @param y es la coordenada y del pedazo
@@ -488,7 +485,7 @@ public class Movimientos {
 
 
 
-        /**
+    /**
      * recive las coordenadas de un pedazo y decide donde quedaria el pedazo el rotar hacia la izquierda y revisa el espacio para verificar que este vacio
      * @param x es la coordenada x del pedazo
      * @param y es la coordenada y del pedazo
@@ -569,7 +566,7 @@ public class Movimientos {
 
 
 
-        /**
+    /**
      * caso especial para la pieza I que recive las coordenadas del pedazo 1 y 4 (dos de un solo) y revisa si los espacios donde aterrizarian al rotar hacia la derecha estan vacios
      * @param x1 es la coordenada x del pedazo 1
      * @param y1 es la coordenada y del pedazo 1
@@ -617,7 +614,7 @@ public class Movimientos {
     }
 
 
-        /**
+    /**
      * caso especial para la pieza I que recive las coordenadas del pedazo 1 y 4 (dos de un solo) y revisa si los espacios donde aterrizarian al rotar hacia la izquierda estan vacios
      * @param x1 es la coordenada x del pedazo 1
      * @param y1 es la coordenada y del pedazo 1
