@@ -1,3 +1,8 @@
+/**
+ * Hace que las lineas bajen si no hay nada debajo de ellas
+ * @author Andres, Bryan, Valeria
+ * @version 2.0
+ */
 public class Gravedad {
     private String[][] mapaJuego;
     private int lineaVaciaEncontrada;
@@ -13,9 +18,16 @@ public class Gravedad {
             }
         }
     }
+
     public String[][] getPostmapa(){
         return mapaJuego;
     }
+
+    /**
+     * funcion recursiva que encuentra la primera linea vacia de abajo para arriba
+     * @param linea es el int de la linea a chequear, va disminuyendo por lo que para revisar el mapa completo se debe inicializar en 19
+     * @return el int de la linea vacia que se encontro
+     */
     private int encontrarLineaVacia(int linea){
         if(linea==0){
             return 0;
@@ -27,6 +39,13 @@ public class Gravedad {
             }
         }
     }
+
+    /**
+     * funcion recursiva que verifica si una linea se encuentra vacia o no
+     * @param linea es el int de la linea a chequear
+     * @param parteDeLaLinea es el int de la parte de la linea que se esta chequeando, va aumentando por lo que se debe inicializar en 0
+     * @return true si la linea esta vacia
+     */
     private boolean lineaVacia(int linea, int parteDeLaLinea){
         if(parteDeLaLinea==9){
             if(mapaJuego[linea][parteDeLaLinea].equals("-")){
@@ -42,6 +61,11 @@ public class Gravedad {
             }
         }
     }
+
+    /**
+     * funcion recursiva que baja un cuadro todo lo que este sobre la linea vacia que no sea vacio
+     * @param lineaDondeSeEmpieza es la primera linea vacia que se encontro donde se empieza a revisar para arriba
+     */
     private void bajarLineas(int lineaDondeSeEmpieza){
         if(lineaDondeSeEmpieza==0){
             //Se acabo la busqueda pq ya no tiene linea superior
@@ -55,6 +79,12 @@ public class Gravedad {
             }
         }
     }
+
+    /**
+     * funcion recursiva que verifica si todas linea que estan sobre la primera linea vacia encontrada estan vacias, empieza revisando en la linea que se envia por lo que no funciona si se le envia una linea que no esta vacia
+     * @param linea es la linea que se esta chequeando que debe inicializarse con una linea vacia
+     * @return true si sobre la linea vacia enviada como parametro solo hay vacio
+     */
     private boolean todasLasLineasDeArribaVacias(int linea){
         if(linea==0){
             if(lineaVacia(linea,0)==true){

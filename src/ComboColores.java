@@ -132,7 +132,7 @@ public class ComboColores {
 
 
     /**
-     *  rehace el arbol a partir de un dato ingresado como centro
+     * rehace el arbol a partir de un dato ingresado como centro
      * @param raiz cabeza/inicio del arbol. Valor del medio
      * @param lista lista ya ordenada de los colores segun su nivel de uso
      * @param num posicion en la lista de colores
@@ -202,11 +202,9 @@ public class ComboColores {
         color.combo += 1;
     }
 
-
     public int  getValorColor(String nombre){
         Color color = buscarColor(raiz, nombre);
         return color.combo;
-
     }
 
 
