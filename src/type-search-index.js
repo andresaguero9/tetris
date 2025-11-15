@@ -1,0 +1,1 @@
+typeSearchIndex = [{"l":"All Classes and Interfaces","u":"allclasses-index.html"},{"p":"<Unnamed>","l":"ComboColores"},{"p":"<Unnamed>","l":"Extras"},{"p":"<Unnamed>","l":"Gravedad"},{"p":"<Unnamed>","l":"Main"},{"p":"<Unnamed>","l":"Movimientos"},{"p":"<Unnamed>","l":"PantalladeJuego"},{"p":"<Unnamed>","l":"Pieza"},{"p":"<Unnamed>","l":"Tetris"}];updateSearchResults();
